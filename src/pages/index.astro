@@ -4,459 +4,444 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContacts from '../components/FloatingContacts.astro';
-import { SITE, SITE_CATEGORIES } from '../data/site';
 
-const services = [
+const title = 'سرویس ۳۶۵ | راهنمای خدمات، تعمیرات، گردشگری و خدمات تخصصی';
+const description =
+  'سرویس ۳۶۵؛ مرجع دسترسی به اطلاعات خدمات تخصصی شامل تعمیرات لوازم خانگی، امداد خودرو، گردشگری، حمل‌ونقل و راهنمای خدمات دارویی.';
+
+const serviceGroups = [
   {
-    title: 'تعمیرات لوازم خانگی',
-    description: 'راهنمای خدمات تعمیر و سرویس یخچال، لباسشویی، ظرفشویی و سایر لوازم خانگی.',
-    href: '/#services',
+    icon: '🧰',
+    title: 'تعمیرات و خدمات فنی',
+    description: 'راهنمای تعمیرات لوازم خانگی، تجهیزات دیجیتال و خدمات فنی در شهرهای مختلف.',
+    links: [
+      { title: 'تعمیر یخچال در ارومیه', href: '/نمایندگی-تعمیر-یخچال-ارومیه/' },
+      { title: 'تعمیر لباسشویی در ارومیه', href: '/نمایندگی-تعمیر-لباسشویی-ارومیه/' },
+      { title: 'تعمیر تلویزیون در ارومیه', href: '/تعمیر-تلویزیون-در-ارومیه/' },
+      { title: 'تعمیرات لوازم خانگی در گرمسار', href: '/مرکز-تعمیرات-لوازم-خانگی-گرمسار/' }
+    ],
+    color: 'blue'
+  },
+  {
+    icon: '🚗',
+    title: 'امداد خودرو و حمل‌ونقل',
+    description: 'اطلاعات تماس، مسیرهای جاده‌ای و راهنمای دریافت خدمات امداد خودرو.',
+    links: [
+      { title: 'امداد خودرو سمنان', href: '/امداد-خودرو-سمنان-ابراهیم-همتی/' },
+      { title: 'شماره امداد خودرو سمنان', href: '/شماره-امداد-خودرو-سمنان/' },
+      { title: 'مسیر ارومیه به فرودگاه وان', href: '/ماشین-از-ارومیه-به-فرودگاه-وان-ترکیه/' }
+    ],
+    color: 'orange'
+  },
+  {
+    icon: '✈️',
+    title: 'گردشگری و سفر',
+    description: 'راهنمای تور، سفرهای خارجی، بلیت و مسیرهای پرتردد منطقه.',
+    links: [
+      { title: 'تور وان از ارومیه', href: '/تور-وان-از-ارومیه/' },
+      { title: 'تورهای تفریحی استانبول', href: '/تورهای-تفریحی-استانبول/' },
+      { title: 'بلیط قطار ارومیه به مشهد', href: '/بلیط-قطار-ارومیه-به-مشهد/' },
+      { title: 'حمل‌ونقل ارومیه به وان', href: '/ون-از-ارومیه-به-وان/' }
+    ],
+    color: 'green'
+  },
+  {
+    icon: '💊',
+    title: 'راهنمای خدمات دارویی',
+    description: 'اطلاعات درباره تهیه دارو، داروخانه‌های ترکیه و الزامات قانونی انتقال دارو.',
+    links: [
+      { title: 'خرید دارو از ترکیه', href: '/خرید-دارو-از-ترکیه/' },
+      { title: 'داروخانه استانبول', href: '/داروخانه-استانبول/' },
+      { title: 'واردات دارو از ترکیه', href: '/واردات-دارو-از-ترکیه/' },
+      { title: 'خرید داروی خارجی', href: '/خرید-داروی-خارجی/' }
+    ],
+    color: 'purple'
+  }
+];
+
+const popularLinks = [
+  { title: 'تعمیر کامپیوتر در ارومیه', href: '/تعمیر-کامپیوتر-در-ارومیه/' },
+  { title: 'تعمیر کولر گازی در ارومیه', href: '/تعمیر-کولر-گازی-در-ارومیه/' },
+  { title: 'تعمیر دوربین مداربسته ارومیه', href: '/تعمیر-دوربین-مداربسته-ارومیه/' },
+  { title: 'مرکز تعمیرات لوازم خانگی میاندوآب', href: '/مرکز-تعمیرات-لوازم-خانگی-میاندوآب/' },
+  { title: 'تعمیرکار یخچال در پاکدشت', href: '/تعمیرکار-یخچال-در-پاکدشت/' },
+  { title: 'نمایندگی سامسونگ در آمل', href: '/نمایندگی-سامسونگ-در-آمل/' },
+  { title: 'تعمیرکار پکیج در آمل', href: '/تعمیرکار-پکیج-در-آمل/' },
+  { title: 'نمایندگی یخچال در نور', href: '/نمایندگی-یخچال-در-نور/' }
+];
+
+const networkSites = [
+  {
+    name: 'امداد خودرو سمنان',
+    domain: 'Emdadkhoro-semnan.ir',
+    url: 'https://emdadkhoro-semnan.ir/',
+    description: 'اطلاعات و خدمات مرتبط با امداد خودرو در سمنان.',
+    icon: '🚘'
+  },
+  {
+    name: 'کوتجیار',
+    domain: 'Kotajyar.ir',
+    url: 'https://kotajyar.ir/',
+    description: 'پلتفرم معرفی فرصت‌های خرید، فروش و تأمین کالا.',
+    icon: '🌐'
+  },
+  {
+    name: 'خدمات سمنان',
+    domain: 'Semnan-service.ir',
+    url: 'https://semnan-service.ir/',
+    description: 'اطلاعات و راهنمای خدمات تخصصی در سمنان.',
     icon: '🔧'
   },
   {
-    title: 'خدمات ترکیه',
-    description: 'اطلاعات و ارتباط برای خدمات و نیازهای مرتبط با کشور ترکیه.',
-    href: '/#services',
-    icon: '🇹🇷'
+    name: 'تعمیرات نیشابور',
+    domain: 'Neyshabur-repair.ir',
+    url: 'https://neyshabur-repair.ir/',
+    description: 'راهنمای تعمیرات و خدمات فنی در نیشابور.',
+    icon: '🛠️'
   },
   {
-    title: 'گردشگری و تور',
-    description: 'دسترسی به خدمات سفر، گردشگری، تور و راهنمایی مسافرتی.',
-    href: 'https://wa.me/989143403431',
-    icon: '✈️'
-  },
-  {
-    title: 'دارو و محصولات سلامت',
-    description: 'ارتباط برای دریافت اطلاعات درباره دارو و محصولات مرتبط با سلامت.',
-    href: 'https://wa.me/989032486073',
-    icon: '⚕️'
-  },
-  {
-    title: 'خدمات فنی و ساختمانی',
-    description: 'معرفی و دسترسی به خدمات تخصصی فنی و ساختمانی.',
-    href: '/#contact',
+    name: 'خدمات آمل',
+    domain: 'Amol-service.ir',
+    url: 'https://amol-service.ir/',
+    description: 'اطلاعات خدمات و تعمیرات در آمل.',
     icon: '🏠'
-  },
-  {
-    title: 'آگهی‌ها و خدمات محلی',
-    description: 'دسترسی به اطلاعات خدمات و آگهی‌های متنوع.',
-    href: '/#contact',
-    icon: '📍'
   }
 ];
 ---
 
 <BaseLayout
-  title={SITE.title}
-  description={SITE.description}
+  title={title}
+  description={description}
   canonical="https://service365.ir/"
 >
-  <div id="top" dir="rtl">
-    <Header />
+  <Header />
 
-    <main>
-      <section class="hero">
-        <div class="container-site hero-grid">
-          <div class="hero-content">
-            <span class="hero-label">SERVICE 365</span>
-            <h1>دسترسی آسان به خدمات تخصصی و متنوع</h1>
-            <p>
-              سرویس ۳۶۵ بستری برای آشنایی با خدمات مختلف،
-              دریافت اطلاعات و ارتباط با ارائه‌دهندگان خدمات
-              در حوزه‌های فنی، گردشگری، سلامت و سایر زمینه‌هاست.
+  <main class="overflow-hidden bg-white text-slate-800">
+
+    <!-- Hero -->
+    <section class="relative isolate overflow-hidden bg-slate-950 text-white">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-blue-950 via-slate-950 to-indigo-950"></div>
+      <div class="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-40 left-0 -z-10 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+      <div class="container-site py-20 md:py-28">
+        <div class="mx-auto max-w-4xl text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-sm text-blue-100">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            راهنمای خدمات تخصصی
+          </span>
+
+          <h1 class="mt-7 text-3xl font-black leading-[1.7] tracking-tight md:text-5xl lg:text-6xl">
+            برای پیدا کردن خدمات موردنیازتان،
+            <span class="text-blue-300">از اینجا شروع کنید.</span>
+          </h1>
+
+          <p class="mx-auto mt-6 max-w-2xl text-sm leading-9 text-slate-300 md:text-lg">
+            سرویس ۳۶۵ بستری برای دسترسی آسان به اطلاعات، راهنماها و مسیرهای ارتباط با خدمات تخصصی در حوزه تعمیرات، حمل‌ونقل، گردشگری و سایر خدمات است.
+          </p>
+
+          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <a
+              href="#services"
+              class="rounded-xl bg-blue-500 px-8 py-4 font-bold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-1 hover:bg-blue-400"
+            >
+              مشاهده دسته‌بندی خدمات
+            </a>
+            <a
+              href="#contact"
+              class="rounded-xl border border-white/25 bg-white/10 px-8 py-4 font-bold text-white transition hover:bg-white/20"
+            >
+              راه‌های ارتباطی
+            </a>
+          </div>
+
+          <div class="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-3 text-right sm:grid-cols-4">
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-2xl">🧰</div>
+              <p class="mt-2 text-sm font-bold">تعمیرات</p>
+              <p class="mt-1 text-xs text-slate-400">خدمات فنی</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-2xl">🚗</div>
+              <p class="mt-2 text-sm font-bold">امداد خودرو</p>
+              <p class="mt-1 text-xs text-slate-400">خدمات جاده‌ای</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-2xl">✈️</div>
+              <p class="mt-2 text-sm font-bold">گردشگری</p>
+              <p class="mt-1 text-xs text-slate-400">سفر و حمل‌ونقل</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-2xl">💊</div>
+              <p class="mt-2 text-sm font-bold">خدمات دارویی</p>
+              <p class="mt-1 text-xs text-slate-400">اطلاعات و راهنما</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="border-b border-slate-100 bg-slate-50 py-12">
+      <div class="container-site">
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="text-sm font-bold text-blue-700">درباره سرویس ۳۶۵</p>
+          <h2 class="mt-3 text-2xl font-black text-slate-900 md:text-3xl">
+            دسترسی ساده‌تر به اطلاعات خدمات
+          </h2>
+          <p class="mt-5 text-justify text-sm leading-9 text-slate-600 md:text-center md:text-base">
+            پیدا کردن ارائه‌دهنده مناسب، شناخت شرایط خدمات و بررسی راه‌های ارتباطی همیشه آسان نیست. سرویس ۳۶۵ با گردآوری صفحات راهنما و معرفی موضوعات مختلف، به کاربران کمک می‌کند مسیر جست‌وجو و بررسی خدمات موردنیاز خود را ساده‌تر طی کنند. اطلاعات هر خدمت را بررسی کنید و پیش از سفارش، قیمت، شرایط، محدوده پوشش و اعتبار ارائه‌دهنده را مستقیماً استعلام بگیرید.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="scroll-mt-24 py-16 md:py-24">
+      <div class="container-site">
+        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="text-sm font-bold text-blue-700">دسته‌بندی خدمات</span>
+            <h2 class="mt-3 text-2xl font-black text-slate-900 md:text-3xl">
+              چه خدمتی نیاز دارید؟
+            </h2>
+            <p class="mt-3 text-sm leading-8 text-slate-500">
+              دسته موردنظر را انتخاب کنید و راهنماهای مرتبط را ببینید.
+            </p>
+          </div>
+          <span class="text-sm text-slate-400">دسترسی مستقیم به صفحات خدمات</span>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          {serviceGroups.map((group) => (
+            <article class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl md:p-8">
+              <div class="flex items-start gap-4">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-3xl">
+                  {group.icon}
+                </div>
+                <div>
+                  <h3 class="text-xl font-extrabold text-slate-900">
+                    {group.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-500">
+                    {group.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 border-t border-slate-100 pt-5">
+                <p class="mb-3 text-xs font-bold text-slate-400">
+                  صفحات مرتبط
+                </p>
+                <ul class="grid gap-3 sm:grid-cols-2">
+                  {group.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                      >
+                        <span>{link.title}</span>
+                        <span aria-hidden="true">←</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular links -->
+    <section class="bg-slate-50 py-16 md:py-20">
+      <div class="container-site">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="text-sm font-bold text-blue-700">راهنماهای کاربردی</span>
+          <h2 class="mt-3 text-2xl font-black text-slate-900 md:text-3xl">
+            خدمات و صفحات پرکاربرد
+          </h2>
+          <p class="mt-4 text-sm leading-8 text-slate-500">
+            برای مشاهده اطلاعات هر موضوع، وارد صفحه اختصاصی آن شوید.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {popularLinks.map((link) => (
+            <a
+              href={link.href}
+              class="group flex min-h-20 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:shadow-md"
+            >
+              <span class="text-sm font-bold leading-7 text-slate-700 group-hover:text-blue-700">
+                {link.title}
+              </span>
+              <span class="shrink-0 text-blue-600">←</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Service365 -->
+    <section class="py-16 md:py-24">
+      <div class="container-site">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <span class="text-sm font-bold text-blue-700">چرا سرویس ۳۶۵؟</span>
+            <h2 class="mt-3 text-2xl font-black leading-relaxed text-slate-900 md:text-3xl">
+              اطلاعات روشن، انتخاب آگاهانه‌تر
+            </h2>
+            <p class="mt-5 text-justify text-sm leading-9 text-slate-600">
+              هدف سرویس ۳۶۵ این است که کاربران برای شناخت خدمات و پیدا کردن مسیر مناسب، سریع‌تر به اطلاعات مرتبط دسترسی داشته باشند. هر صفحه به یک موضوع مشخص اختصاص دارد تا جست‌وجو و بررسی اطلاعات ساده‌تر شود.
             </p>
 
-            <div class="hero-actions">
-              <a href="#services" class="btn-primary">مشاهده خدمات</a>
-              <a href="#contact" class="btn-secondary">ارتباط با ما</a>
-            </div>
-
-            <div class="hero-trust">
-              <span>✓ دسترسی ساده</span>
-              <span>✓ حوزه‌های خدماتی متنوع</span>
-              <span>✓ ارتباط مستقیم</span>
+            <div class="mt-7 space-y-5">
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl">✓</span>
+                <div>
+                  <h3 class="font-bold text-slate-900">دسته‌بندی موضوعی</h3>
+                  <p class="mt-1 text-sm leading-7 text-slate-500">دسترسی به راهنماهای مرتبط با خدمات مختلف از مسیرهای مشخص.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl">✓</span>
+                <div>
+                  <h3 class="font-bold text-slate-900">دسترسی سریع به اطلاعات</h3>
+                  <p class="mt-1 text-sm leading-7 text-slate-500">صفحات مستقل برای موضوعات و شهرهای مختلف.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xl">✓</span>
+                <div>
+                  <h3 class="font-bold text-slate-900">ارتباط مستقیم</h3>
+                  <p class="mt-1 text-sm leading-7 text-slate-500">استفاده از راه‌های ارتباطی درج‌شده برای استعلام شرایط خدمات.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="hero-panel">
-            <div class="panel-top">
-              <span class="panel-dot"></span>
-              <span>خدمات سرویس ۳۶۵</span>
-            </div>
-            <div class="panel-main">
-              <div class="panel-icon">365</div>
-              <h2>یک مسیر برای دسترسی به خدمات</h2>
-              <p>
-                موضوع موردنظر خود را انتخاب کنید و اطلاعات
-                و راه ارتباطی مرتبط را پیدا کنید.
+          <div class="rounded-3xl bg-gradient-to-br from-blue-950 to-indigo-900 p-8 text-white md:p-10">
+            <div class="text-4xl">🌍</div>
+            <h3 class="mt-6 text-2xl font-black leading-relaxed">
+              یک نقطه شروع برای جست‌وجوی خدمات
+            </h3>
+            <p class="mt-4 text-sm leading-9 text-blue-100">
+              از تعمیرات و خدمات فنی تا سفر و حمل‌ونقل؛ موضوع موردنظر را انتخاب کنید، اطلاعات آن را بخوانید و پیش از تصمیم‌گیری، جزئیات را بررسی کنید.
+            </p>
+            <a
+              href="#services"
+              class="mt-8 inline-flex rounded-xl bg-white px-6 py-3 font-bold text-blue-950 transition hover:bg-blue-100"
+            >
+              انتخاب دسته خدمات
+              <span class="mr-3">←</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Network websites -->
+    <section id="network" class="border-y border-slate-200 bg-slate-50 py-16 md:py-20">
+      <div class="container-site">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="text-sm font-bold text-blue-700">شبکه وب‌سایت‌های تخصصی</span>
+          <h2 class="mt-3 text-2xl font-black text-slate-900 md:text-3xl">
+            سایر خدمات و پروژه‌های مرتبط
+          </h2>
+          <p class="mt-4 text-sm leading-8 text-slate-500">
+            برای دسترسی به اطلاعات تخصصی‌تر در حوزه‌های مختلف، از وب‌سایت‌های زیر بازدید کنید.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {networkSites.map((site) => (
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+              <div class="flex items-center gap-3">
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
+                  {site.icon}
+                </span>
+                <div>
+                  <h3 class="font-extrabold text-slate-900">{site.name}</h3>
+                  <p class="mt-1 text-xs text-slate-400" dir="ltr">{site.domain}</p>
+                </div>
+              </div>
+              <p class="mt-5 min-h-14 text-sm leading-7 text-slate-600">
+                {site.description}
+              </p>
+              <a
+                href={site.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex items-center gap-2 font-bold text-blue-700 transition hover:text-blue-900"
+              >
+                {site.name}
+                <span>←</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="scroll-mt-24 bg-white py-16 md:py-24">
+      <div class="container-site">
+        <div class="overflow-hidden rounded-3xl bg-slate-950 p-8 text-white md:p-12">
+          <div class="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <span class="text-sm font-bold text-blue-300">ارتباط با سرویس ۳۶۵</span>
+              <h2 class="mt-4 text-2xl font-black leading-relaxed md:text-3xl">
+                برای دریافت اطلاعات بیشتر با ما در ارتباط باشید.
+              </h2>
+              <p class="mt-4 text-sm leading-8 text-slate-300">
+                برای موضوعات عمومی و خدمات غیرپزشکی از شماره تماس استفاده کنید. برای پرسش‌های مرتبط با دارو، فقط از مسیر واتساپ مربوط به همان خدمات پیام بفرستید.
               </p>
             </div>
-            <div class="panel-bottom">
-              <span>خدمات فنی</span>
-              <span>گردشگری</span>
-              <span>سلامت</span>
+
+            <div class="grid gap-3">
+              <a
+                href="tel:09032486073"
+                class="flex items-center justify-between rounded-xl bg-white px-5 py-4 font-bold text-slate-900 transition hover:bg-blue-50"
+              >
+                <span>تماس برای سایر خدمات</span>
+                <span dir="ltr">09032486073</span>
+              </a>
+
+              <a
+                href="https://wa.me/989032486073"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-xl bg-green-600 px-5 py-4 font-bold text-white transition hover:bg-green-500"
+              >
+                <span>واتساپ خدمات دارویی</span>
+                <span>پیام دادن ←</span>
+              </a>
+
+              <a
+                href="https://wa.me/989143403431"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-xl bg-blue-600 px-5 py-4 font-bold text-white transition hover:bg-blue-500"
+              >
+                <span>واتساپ گردشگری و تور</span>
+                <span>پیام دادن ←</span>
+              </a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="services" class="services-section section-space">
-        <div class="container-site">
-          <div class="section-heading">
-            <span class="section-kicker">خدمات ما</span>
-            <h2 class="section-title">حوزه‌های خدماتی سرویس ۳۶۵</h2>
-            <p>
-              برای مشاهده اطلاعات و راهنمایی مرتبط،
-              حوزه موردنظر خود را انتخاب کنید.
-            </p>
-          </div>
+    <!-- Disclaimer -->
+    <section class="bg-slate-50 py-8">
+      <div class="container-site">
+        <p class="text-justify text-xs leading-7 text-slate-500">
+          توضیح مهم: سرویس ۳۶۵ یک بستر اطلاع‌رسانی و معرفی موضوعات خدماتی است. درج نام خدمات، شهرها یا برندها به معنی نمایندگی رسمی، تضمین کیفیت، تأیید صلاحیت ارائه‌دهنده یا تضمین قیمت و زمان ارائه خدمات نیست. اطلاعات، مجوزها، شرایط قانونی و جزئیات هر خدمت را پیش از هرگونه توافق مستقیماً بررسی کنید. اطلاعات دارویی نیز جایگزین نظر پزشک یا داروساز نیست.
+        </p>
+      </div>
+    </section>
+  </main>
 
-          <div class="services-grid">
-            {services.map((service) => (
-              <a class="service-item" href={service.href}>
-                <span class="service-icon">{service.icon}</span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span class="service-link">مشاهده و دریافت اطلاعات ←</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="about-section">
-        <div class="container-site about-grid">
-          <div>
-            <span class="section-kicker">درباره سرویس ۳۶۵</span>
-            <h2>اطلاعات کاربردی و راه ارتباطی خدمات</h2>
-          </div>
-          <div>
-            <p>
-              هدف سرویس ۳۶۵ فراهم‌کردن دسترسی آسان‌تر به
-              اطلاعات خدمات متنوع و ایجاد مسیر ارتباطی
-              روشن برای متقاضیان است.
-            </p>
-            <p>
-              پیش از دریافت هر خدمت، جزئیات، هزینه،
-              شرایط و امکان ارائه آن را مستقیماً با
-              مسئول مربوطه بررسی کنید.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="contact-section section-space">
-        <div class="container-site contact-box">
-          <div>
-            <span class="section-kicker">ارتباط با ما</span>
-            <h2>برای دریافت اطلاعات بیشتر تماس بگیرید</h2>
-            <p>
-              متناسب با موضوع درخواست خود، از راه ارتباطی
-              مربوط به همان خدمت استفاده کنید.
-            </p>
-          </div>
-
-          <div class="contact-actions">
-            <a href="tel:09032486073">تماس سایر خدمات: 09032486073</a>
-            <a href="https://wa.me/989143403431" target="_blank" rel="noopener noreferrer">
-              واتساپ گردشگری و تور
-            </a>
-            <a href="https://wa.me/989032486073" target="_blank" rel="noopener noreferrer">
-              واتساپ دارو
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <Footer />
-    <FloatingContacts serviceType="general" />
-  </div>
+  <Footer />
+  <FloatingContacts serviceType="general" />
 </BaseLayout>
-
-<style>
-  .hero {
-    padding: 75px 0;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 85% 20%, #dceafa 0, transparent 35%),
-      linear-gradient(135deg, #f7fafc, #edf4fa);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    align-items: center;
-    gap: 55px;
-  }
-
-  .hero-label,
-  .section-kicker {
-    color: #2672ad;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .5px;
-  }
-
-  .hero h1 {
-    max-width: 700px;
-    margin: 18px 0;
-    color: #123b63;
-    font-size: clamp(30px, 4.5vw, 48px);
-    line-height: 1.8;
-  }
-
-  .hero-content > p,
-  .section-heading > p,
-  .about-grid p,
-  .contact-box p {
-    color: #526174;
-    font-size: 16px;
-    line-height: 2.2;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 13px 23px;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .btn-primary {
-    background: #123b63;
-    color: white;
-  }
-
-  .btn-secondary {
-    border: 1px solid #cbd5e1;
-    color: #123b63;
-    background: white;
-  }
-
-  .hero-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 28px;
-    color: #526174;
-    font-size: 13px;
-  }
-
-  .hero-panel {
-    padding: 25px;
-    border: 1px solid #dce6f0;
-    border-radius: 22px;
-    background: white;
-    box-shadow: 0 20px 60px #123b6312;
-  }
-
-  .panel-top {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #64748b;
-    font-size: 13px;
-  }
-
-  .panel-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #22a06b;
-  }
-
-  .panel-main {
-    padding: 40px 10px;
-    text-align: center;
-  }
-
-  .panel-icon {
-    display: grid;
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 20px;
-    place-items: center;
-    border-radius: 25px;
-    background: #eaf2fa;
-    color: #123b63;
-    font-size: 36px;
-    font-weight: 900;
-  }
-
-  .panel-main h2 {
-    color: #123b63;
-    font-size: 22px;
-  }
-
-  .panel-main p {
-    color: #64748b;
-    line-height: 2;
-  }
-
-  .panel-bottom {
-    display: flex;
-    justify-content: space-around;
-    gap: 8px;
-    padding-top: 18px;
-    border-top: 1px solid #e2e8f0;
-    color: #526174;
-    font-size: 13px;
-  }
-
-  .services-section {
-    background: white;
-  }
-
-  .section-heading {
-    max-width: 700px;
-    margin: 0 auto 35px;
-    text-align: center;
-  }
-
-  .section-title {
-    margin: 10px 0;
-    color: #123b63;
-    font-size: clamp(24px, 3vw, 34px);
-    line-height: 1.8;
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .service-item {
-    display: block;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 15px;
-    background: #fff;
-    color: inherit;
-    text-decoration: none;
-    transition: transform .2s, border-color .2s, box-shadow .2s;
-  }
-
-  .service-item:hover {
-    transform: translateY(-4px);
-    border-color: #9bbbd8;
-    box-shadow: 0 12px 30px #123b630d;
-  }
-
-  .service-icon {
-    display: grid;
-    width: 52px;
-    height: 52px;
-    place-items: center;
-    border-radius: 13px;
-    background: #edf4fa;
-    font-size: 25px;
-  }
-
-  .service-item h3 {
-    margin: 18px 0 8px;
-    color: #123b63;
-    font-size: 19px;
-  }
-
-  .service-item p {
-    min-height: 75px;
-    color: #64748b;
-    font-size: 14px;
-    line-height: 2;
-  }
-
-  .service-link {
-    display: inline-block;
-    margin-top: 12px;
-    color: #2672ad;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .about-section {
-    padding: 65px 0;
-    background: #f3f6f9;
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: start;
-  }
-
-  .about-grid h2,
-  .contact-box h2 {
-    color: #123b63;
-    font-size: 27px;
-    line-height: 1.8;
-  }
-
-  .contact-box {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-    padding: 35px;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    background: white;
-  }
-
-  .contact-actions {
-    display: grid;
-    gap: 12px;
-  }
-
-  .contact-actions a {
-    padding: 13px 16px;
-    border-radius: 9px;
-    background: #edf4fa;
-    color: #123b63;
-    text-decoration: none;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  @media (max-width: 800px) {
-    .hero-grid,
-    .about-grid,
-    .contact-box {
-      grid-template-columns: 1fr;
-    }
-
-    .hero {
-      padding: 45px 0;
-    }
-
-    .services-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 520px) {
-    .services-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-trust {
-      gap: 10px;
-    }
-
-    .contact-box {
-      padding: 22px;
-    }
-  }
-</style>
