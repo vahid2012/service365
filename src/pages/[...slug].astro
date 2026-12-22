@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import FloatingContacts from '../components/FloatingContacts.astro';
 import { SITE } from '../data/site';
 import { pageContent } from '../data/content';
+import { tourContent } from '../data/tour-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -19,7 +20,8 @@ const { page } = Astro.props;
 
 const title = page.title;
 const slug = page.slug;
-const customContent = pageContent[slug];
+
+const customContent = pageContent[slug] ?? tourContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -39,13 +41,29 @@ else if (isMedicine) category = 'دارو و خدمات مرتبط';
 else if (isRoadside) category = 'امداد خودرو';
 else if (isRepair) category = 'تعمیرات و خدمات فنی';
 
-const description = customContent
-  ? 'راهنمای گردشگری پزشکی در ارومیه؛ بررسی مراحل سفر درمانی، اقامت، حمل‌ونقل، مدارک موردنیاز و نکات مهم انتخاب مرکز درمانی.'
-  : `اطلاعات و راهنمای ${title}. آشنایی با نکات مهم، شرایط دریافت خدمات و راه‌های ارتباط با سرویس ۳۶۵.`;
+let description = `اطلاعات و راهنمای ${title}. آشنایی با نکات مهم، شرایط دریافت خدمات و راه‌های ارتباط با سرویس ۳۶۵.`;
+
+if (slug === 'گردشگری-پزشکی-ارومیه') {
+  description = 'راهنمای گردشگری پزشکی در ارومیه؛ بررسی مراحل سفر درمانی، اقامت، حمل‌ونقل و نکات مهم انتخاب مرکز درمانی.';
+} else if (slug === 'تور-وان-از-ارومیه') {
+  description = 'راهنمای تور وان از ارومیه؛ بررسی مسیر زمینی، مدارک سفر، روش‌های حمل‌ونقل، هزینه‌ها و اقامت در وان ترکیه.';
+}
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 
-const intro = customContent?.intro ?? `در این صفحه اطلاعات مرتبط با «${title}» و نکات مهم پیش از دریافت خدمات ارائه می‌شود.`;
+let intro = `در این صفحه اطلاعات مرتبط با «${title}» و نکات مهم پیش از دریافت خدمات ارائه می‌شود.`;
+
+if (customContent) {
+  intro = customContent.intro;
+} else if (isMedicine) {
+  intro = `این صفحه به موضوع «${title}» اختصاص دارد. تهیه و جابه‌جایی دارو تابع قوانین کشور مبدأ و مقصد، ضوابط گمرکی و مقررات دارویی است. پیش از هرگونه اقدام، نسخه معتبر، مجوزهای لازم و امکان قانونی تأمین دارو باید بررسی شود.`;
+} else if (isTourism) {
+  intro = `در این صفحه اطلاعات مرتبط با «${title}» را بررسی می‌کنیم. شرایط سفر، مسیر، مدارک موردنیاز، زمان‌بندی و هزینه‌ها ممکن است تغییر کنند؛ بنابراین پیش از رزرو یا حرکت، جزئیات را استعلام کنید.`;
+} else if (isRoadside) {
+  intro = `این صفحه به موضوع «${title}» اختصاص دارد. پیش از درخواست امداد خودرو، محدوده پوشش، نوع خودرو، نوع خرابی و هزینه خدمات را با ارائه‌دهنده هماهنگ کنید.`;
+} else if (isRepair) {
+  intro = `این صفحه راهنمای موضوع «${title}» است. پیش از انتخاب تعمیرکار یا مرکز خدمات، نوع دستگاه، مدل، شرح خرابی، محدوده ارائه خدمات و هزینه احتمالی را بررسی کنید.`;
+}
 
 const phone = isTourism
   ? SITE.contacts.tourism.phone
@@ -60,6 +78,12 @@ const whatsappUrl = isTourism
   : isMedicine
     ? SITE.contacts.medicine.whatsappUrl
     : null;
+
+const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
+  ? 'راهنمای برنامه‌ریزی سفر درمانی و خدمات گردشگری در ارومیه'
+  : slug === 'تور-وان-از-ارومیه'
+    ? 'راهنمای سفر زمینی از ارومیه به وان ترکیه'
+    : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
@@ -78,9 +102,13 @@ const whatsappUrl = isTourism
           <span class="mb-4 inline-block rounded-full bg-white/10 px-4 py-2 text-sm">
             {category}
           </span>
-          <h1 class="text-2xl font-extrabold leading-relaxed md:text-4xl">{title}</h1>
+
+          <h1 class="text-2xl font-extrabold leading-relaxed md:text-4xl">
+            {title}
+          </h1>
+
           <p class="mt-5 max-w-2xl text-sm leading-8 text-blue-100">
-            {customContent ? 'راهنمای برنامه‌ریزی سفر درمانی و خدمات گردشگری در ارومیه' : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`}
+            {heroDescription}
           </p>
         </div>
       </div>
@@ -90,45 +118,68 @@ const whatsappUrl = isTourism
       <div class="grid gap-8 lg:grid-cols-3">
         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2 md:p-9">
           <h2 class="mb-5 text-xl font-bold text-slate-900">
-            {customContent ? 'راهنمای گردشگری پزشکی ارومیه' : `درباره ${title}`}
+            {customContent ? 'راهنمای جامع ' + title : `درباره ${title}`}
           </h2>
 
-          <p class="text-justify leading-9 text-slate-700">{intro}</p>
+          <p class="text-justify leading-9 text-slate-700">
+            {intro}
+          </p>
 
           {customContent ? (
             <>
               {customContent.sections.map((section) => (
                 <section class="mt-9">
-                  <h2 class="mb-4 text-xl font-bold text-slate-900">{section.heading}</h2>
+                  <h2 class="mb-4 text-xl font-bold text-slate-900">
+                    {section.heading}
+                  </h2>
+
                   {section.paragraphs.map((paragraph) => (
-                    <p class="mb-4 text-justify leading-9 text-slate-700">{paragraph}</p>
+                    <p class="mb-4 text-justify leading-9 text-slate-700">
+                      {paragraph}
+                    </p>
                   ))}
+
                   {section.bullets && (
                     <ul class="my-5 list-disc space-y-3 pr-6 text-sm leading-8 text-slate-700">
-                      {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                      {section.bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
                     </ul>
                   )}
                 </section>
               ))}
 
               <section class="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6">
-                <h2 class="mb-4 text-xl font-bold text-blue-950">پرسش‌های متداول</h2>
+                <h2 class="mb-5 text-xl font-bold text-blue-950">
+                  پرسش‌های متداول
+                </h2>
+
                 <div class="space-y-5">
                   {customContent.faqs.map((faq) => (
                     <div class="border-b border-blue-100 pb-4 last:border-0">
-                      <h3 class="mb-2 font-bold text-slate-900">{faq.question}</h3>
-                      <p class="text-sm leading-8 text-slate-700">{faq.answer}</p>
+                      <h3 class="mb-2 font-bold text-slate-900">
+                        {faq.question}
+                      </h3>
+                      <p class="text-sm leading-8 text-slate-700">
+                        {faq.answer}
+                      </p>
                     </div>
                   ))}
                 </div>
               </section>
 
               <section class="mt-9">
-                <h2 class="mb-4 text-xl font-bold text-slate-900">صفحات مرتبط</h2>
+                <h2 class="mb-4 text-xl font-bold text-slate-900">
+                  صفحات مرتبط
+                </h2>
+
                 <ul class="grid gap-3 sm:grid-cols-2">
                   {customContent.related.map((item) => (
                     <li>
-                      <a href={item.href} class="block rounded-xl border border-slate-200 p-4 text-sm font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50">
+                      <a
+                        href={item.href}
+                        class="block rounded-xl border border-slate-200 p-4 text-sm font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
+                      >
                         {item.title} ←
                       </a>
                     </li>
@@ -139,7 +190,10 @@ const whatsappUrl = isTourism
           ) : (
             <>
               <div class="my-8 rounded-xl border border-blue-100 bg-blue-50 p-5">
-                <h2 class="mb-3 font-bold text-blue-950">پیش از دریافت خدمات به چه نکاتی توجه کنیم؟</h2>
+                <h2 class="mb-3 font-bold text-blue-950">
+                  پیش از دریافت خدمات به چه نکاتی توجه کنیم؟
+                </h2>
+
                 <ul class="list-disc space-y-3 pr-5 text-sm leading-7 text-slate-700">
                   <li>شرایط و جزئیات خدمت موردنظر را دقیق بررسی کنید.</li>
                   <li>هزینه، زمان انجام کار و محدوده ارائه خدمات را پیش از توافق بپرسید.</li>
@@ -148,14 +202,17 @@ const whatsappUrl = isTourism
                 </ul>
               </div>
 
-              <h2 class="mb-4 text-xl font-bold text-slate-900">دریافت اطلاعات بیشتر</h2>
+              <h2 class="mb-4 text-xl font-bold text-slate-900">
+                دریافت اطلاعات بیشتر
+              </h2>
+
               <p class="text-justify leading-8 text-slate-600">
                 برای کسب اطلاعات بیشتر درباره این موضوع می‌توانید از راه ارتباطی درج‌شده در این صفحه استفاده کنید. پیش از ثبت سفارش، شرایط و امکان ارائه خدمت را استعلام کنید.
               </p>
 
               {isMedicine && (
                 <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
-                  توجه: این صفحه جایگزین نظر پزشک یا داروساز نیست. فروش، واردات و انتقال دارو باید مطابق مقررات رسمی و با مجوزهای لازم انجام شود.
+                  توجه: این صفحه جایگزین نظر پزشک یا داروساز نیست. فروش، واردات و انتقال دارو باید مطابق مقررات رسمی و با مجوزهای لازم انجام شود. تأمین دارو بدون بررسی قانونی و پزشکی تضمین نمی‌شود.
                 </p>
               )}
 
@@ -170,19 +227,30 @@ const whatsappUrl = isTourism
 
         <aside class="space-y-5">
           <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="mb-3 text-lg font-bold text-slate-900">ارتباط با سرویس ۳۶۵</h2>
+            <h2 class="mb-3 text-lg font-bold text-slate-900">
+              ارتباط با سرویس ۳۶۵
+            </h2>
+
             <p class="mb-5 text-sm leading-7 text-slate-600">
               برای استعلام شرایط و دریافت اطلاعات بیشتر از راه ارتباطی مرتبط استفاده کنید.
             </p>
 
             {phoneUrl && (
-              <a href={phoneUrl} class="mb-3 flex w-full items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white transition hover:bg-blue-800">
+              <a
+                href={phoneUrl}
+                class="mb-3 flex w-full items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white transition hover:bg-blue-800"
+              >
                 تماس تلفنی {phone}
               </a>
             )}
 
             {whatsappUrl && (
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-xl bg-green-600 px-5 py-3 font-bold text-white transition hover:bg-green-700">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center rounded-xl bg-green-600 px-5 py-3 font-bold text-white transition hover:bg-green-700"
+              >
                 ارتباط از طریق واتساپ
               </a>
             )}
@@ -201,11 +269,20 @@ const whatsappUrl = isTourism
           </div>
 
           <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="mb-3 font-bold text-slate-900">سرویس ۳۶۵</h2>
+            <h2 class="mb-3 font-bold text-slate-900">
+              سرویس ۳۶۵
+            </h2>
+
             <p class="text-sm leading-8 text-slate-600">
-              بستری برای معرفی و دسترسی به اطلاعات خدمات متنوع. پیش از استفاده از هر خدمت، شرایط، اعتبار و جزئیات آن را بررسی کنید.
+              سرویس ۳۶۵ بستری برای معرفی و دسترسی به اطلاعات خدمات متنوع است. پیش از استفاده از هر خدمت، شرایط، اعتبار و جزئیات آن را بررسی کنید.
             </p>
-            <a href="/" class="mt-4 inline-block font-bold text-blue-700 hover:text-blue-900">بازگشت به صفحه اصلی ←</a>
+
+            <a
+              href="/"
+              class="mt-4 inline-block font-bold text-blue-700 hover:text-blue-900"
+            >
+              بازگشت به صفحه اصلی ←
+            </a>
           </div>
         </aside>
       </div>
