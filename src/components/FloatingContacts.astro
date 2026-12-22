@@ -1,0 +1,126 @@
+
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  serviceType?: 'tourism' | 'medicine' | 'general';
+}
+
+const { serviceType = 'general' } = Astro.props;
+
+const contact = SITE.contacts[serviceType];
+
+const actions = serviceType === 'tourism'
+  ? [
+      {
+        label: 'تماس با گردشگری',
+        href: `tel:${contact.phone}`,
+        icon: '☎',
+        className: 'call'
+      },
+      {
+        label: 'واتساپ گردشگری',
+        href: contact.whatsappUrl,
+        icon: 'W',
+        className: 'whatsapp'
+      }
+    ]
+  : serviceType === 'medicine'
+    ? [
+        {
+          label: 'استعلام دارو در واتساپ',
+          href: contact.whatsappUrl,
+          icon: 'W',
+          className: 'whatsapp'
+        }
+      ]
+    : [
+        {
+          label: 'تماس با ما',
+          href: `tel:${contact.phone}`,
+          icon: '☎',
+          className: 'call'
+        }
+      ];
+---
+
+<div class="contact-floating" aria-label="راه‌های ارتباطی">
+  {actions.map((action) => (
+    <a
+      href={action.href}
+      class={`floating-action ${action.className}`}
+      target={action.className === 'whatsapp' ? '_blank' : undefined}
+      rel={action.className === 'whatsapp' ? 'noopener noreferrer' : undefined}
+      aria-label={action.label}
+      title={action.label}
+    >
+      <span class="action-icon">{action.icon}</span>
+      <span class="action-label">{action.label}</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .contact-floating {
+    position: fixed;
+    z-index: 999;
+    left: 18px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .floating-action {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border-radius: 30px;
+    color: #fff;
+    box-shadow: 0 5px 20px rgb(15 23 42 / 20%);
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .floating-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgb(15 23 42 / 25%);
+  }
+
+  .floating-action.call {
+    background: #123b63;
+  }
+
+  .floating-action.whatsapp {
+    background: #16a34a;
+  }
+
+  .action-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 50%;
+    font-size: 14px;
+    direction: ltr;
+  }
+
+  @media (max-width: 480px) {
+    .contact-floating {
+      left: 12px;
+      bottom: 14px;
+      gap: 8px;
+    }
+
+    .floating-action {
+      min-height: 45px;
+      padding: 9px 14px;
+      font-size: 12px;
+    }
+  }
+</style>
