@@ -14,6 +14,7 @@ import { istanbulContent } from '../data/istanbul-content';
 import { medicineContent } from '../data/medicine-content';
 import { orderMedicineContent } from '../data/order-medicine-content';
 import { istanbulPharmacyContent } from '../data/istanbul-pharmacy-content';
+import { istanbulMedicineBuyContent } from '../data/istanbul-medicine-buy-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -37,7 +38,8 @@ const customContent =
   istanbulContent[slug] ??
   medicineContent[slug] ??
   orderMedicineContent[slug] ??
-  istanbulPharmacyContent[slug];
+  istanbulPharmacyContent[slug] ??
+  istanbulMedicineBuyContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -77,6 +79,8 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای سفارش دارو از ترکیه؛ بررسی نام ژنریک و تجاری، دوز، نسخه پزشکی، اصالت دارو و شرایط قانونی تهیه و انتقال دارو.';
 } else if (slug === 'داروخانه-استانبول') {
   description = 'راهنمای پیدا کردن داروخانه در استانبول؛ آشنایی با داروخانه‌های کشیک، استعلام موجودی، نسخه پزشکی و اصطلاحات کاربردی ترکی.';
+} else if (slug === 'خرید-دارو-در-استانبول') {
+  description = 'راهنمای خرید دارو در استانبول برای مسافران؛ بررسی نسخه پزشکی، نام ژنریک و تجاری، دوز دارو، شرایط فروش و مقررات انتقال دارو به ایران.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -127,7 +131,9 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
                 ? 'راهنمای ثبت درخواست، بررسی نسخه و شرایط قانونی سفارش دارو از ترکیه'
                 : slug === 'داروخانه-استانبول'
                   ? 'راهنمای یافتن داروخانه معتبر، داروخانه کشیک و استعلام دارو در استانبول'
-                  : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+                  : slug === 'خرید-دارو-در-استانبول'
+                    ? 'راهنمای عملی خرید دارو از داروخانه‌های استانبول برای مسافران ایرانی'
+                    : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
