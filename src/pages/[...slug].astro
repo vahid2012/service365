@@ -13,6 +13,7 @@ import { mashhadContent } from '../data/mashhad-content';
 import { istanbulContent } from '../data/istanbul-content';
 import { medicineContent } from '../data/medicine-content';
 import { orderMedicineContent } from '../data/order-medicine-content';
+import { istanbulPharmacyContent } from '../data/istanbul-pharmacy-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -35,7 +36,8 @@ const customContent =
   mashhadContent[slug] ??
   istanbulContent[slug] ??
   medicineContent[slug] ??
-  orderMedicineContent[slug];
+  orderMedicineContent[slug] ??
+  istanbulPharmacyContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -73,6 +75,8 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای خرید دارو از ترکیه؛ آشنایی با نام ژنریک و تجاری داروهای خارجی، بررسی اصالت و مقررات قانونی تهیه و انتقال دارو.';
 } else if (slug === 'سفارش-دارو-از-ترکیه') {
   description = 'راهنمای سفارش دارو از ترکیه؛ بررسی نام ژنریک و تجاری، دوز، نسخه پزشکی، اصالت دارو و شرایط قانونی تهیه و انتقال دارو.';
+} else if (slug === 'داروخانه-استانبول') {
+  description = 'راهنمای پیدا کردن داروخانه در استانبول؛ آشنایی با داروخانه‌های کشیک، استعلام موجودی، نسخه پزشکی و اصطلاحات کاربردی ترکی.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -121,7 +125,9 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
               ? 'راهنمای بررسی داروهای خارجی، نام ژنریک، اصالت و مقررات تهیه دارو در ترکیه'
               : slug === 'سفارش-دارو-از-ترکیه'
                 ? 'راهنمای ثبت درخواست، بررسی نسخه و شرایط قانونی سفارش دارو از ترکیه'
-                : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+                : slug === 'داروخانه-استانبول'
+                  ? 'راهنمای یافتن داروخانه معتبر، داروخانه کشیک و استعلام دارو در استانبول'
+                  : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
