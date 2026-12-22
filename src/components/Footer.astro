@@ -1,0 +1,226 @@
+
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container-site">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <a href="/" class="footer-brand">
+          <span class="brand-mark">365</span>
+          <strong>{SITE.nameFa}</strong>
+        </a>
+
+        <p>
+          سرویس ۳۶۵ بستری برای معرفی و دسترسی به خدمات متنوع،
+          تخصصی و کاربردی است. هدف ما ساده‌تر کردن مسیر ارتباط
+          مشتریان با ارائه‌دهندگان خدمات است.
+        </p>
+
+        <span class="footer-tagline">
+          خدمات تخصصی، دسترسی آسان، انتخاب آگاهانه
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <h3>دسترسی سریع</h3>
+        <a href="/">صفحه اصلی</a>
+        <a href="/#services">خدمات</a>
+        <a href="/#about">درباره ما</a>
+        <a href="/#contact">تماس با ما</a>
+      </div>
+
+      <div class="footer-contact">
+        <h3>ارتباط با بخش‌های خدمات</h3>
+
+        <div class="contact-item">
+          <strong>گردشگری و تور</strong>
+          <a href={`tel:${SITE.contacts.tourism.phone}`} dir="ltr">
+            {SITE.contacts.tourism.phone}
+          </a>
+          <a
+            href={SITE.contacts.tourism.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ارتباط در واتساپ
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <strong>دارو</strong>
+          <a
+            href={SITE.contacts.medicine.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            فقط واتساپ: {SITE.contacts.medicine.whatsapp}
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <strong>سایر خدمات</strong>
+          <a href={`tel:${SITE.contacts.general.phone}`} dir="ltr">
+            {SITE.contacts.general.phone}
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © {new Date().getFullYear()} {SITE.nameFa}.
+        تمامی حقوق محفوظ است.
+      </p>
+      <a href="#top">بازگشت به بالای صفحه ↑</a>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 60px;
+    padding-top: 55px;
+    color: #dbeafe;
+    background: #102d49;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: 48px;
+    padding-bottom: 42px;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 20px;
+  }
+
+  .brand-mark {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #2563eb;
+    color: white;
+    font-weight: 900;
+    direction: ltr;
+  }
+
+  .footer-about p {
+    max-width: 430px;
+    margin-top: 20px;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 2.2;
+  }
+
+  .footer-tagline {
+    color: #93c5fd;
+    font-size: 13px;
+  }
+
+  .footer-links,
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .footer-links h3,
+  .footer-contact h3 {
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .footer-links a {
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+
+  .footer-links a:hover,
+  .footer-bottom a:hover {
+    color: #93c5fd;
+  }
+
+  .contact-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .contact-item strong {
+    color: #fff;
+    font-size: 14px;
+  }
+
+  .contact-item a {
+    color: #bfdbfe;
+    font-size: 13px;
+  }
+
+  .contact-item a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+  }
+
+  .footer-bottom p,
+  .footer-bottom a {
+    color: #cbd5e1;
+    font-size: 12px;
+  }
+
+  @media (max-width: 800px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 35px 20px;
+    }
+
+    .footer-about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .footer-about {
+      grid-column: auto;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 15px;
+      gap: 5px;
+    }
+  }
+</style>
