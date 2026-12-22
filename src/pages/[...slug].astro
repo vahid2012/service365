@@ -11,6 +11,7 @@ import { transportContent } from '../data/transport-content';
 import { trainContent } from '../data/train-content';
 import { mashhadContent } from '../data/mashhad-content';
 import { istanbulContent } from '../data/istanbul-content';
+import { medicineContent } from '../data/medicine-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -31,7 +32,8 @@ const customContent =
   transportContent[slug] ??
   trainContent[slug] ??
   mashhadContent[slug] ??
-  istanbulContent[slug];
+  istanbulContent[slug] ??
+  medicineContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -65,6 +67,8 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای تور مشهد از ارومیه با قطار؛ بررسی بلیط رفت‌وبرگشت، اقامت، هزینه سفر و برنامه زیارت و گردش.';
 } else if (slug === 'تورهای-تفریحی-استانبول') {
   description = 'راهنمای تورهای تفریحی استانبول؛ آشنایی با جاذبه‌های تاریخی، گشت بسفر، مراکز خرید، هزینه‌ها و نکات برنامه‌ریزی سفر.';
+} else if (slug === 'خرید-دارو-از-ترکیه') {
+  description = 'راهنمای خرید دارو از ترکیه؛ آشنایی با نام ژنریک و تجاری داروهای خارجی، بررسی اصالت، قیمت، داروخانه‌های ترکیه و مقررات قانونی انتقال دارو.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -109,7 +113,9 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
           ? 'راهنمای برنامه‌ریزی سفر زیارتی و گردشگری از ارومیه به مشهد با قطار'
           : slug === 'تورهای-تفریحی-استانبول'
             ? 'راهنمای انتخاب تور تفریحی، گشت شهری و برنامه‌های گردشگری استانبول'
-            : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+            : slug === 'خرید-دارو-از-ترکیه'
+              ? 'راهنمای بررسی داروهای خارجی، نام ژنریک، اصالت و مقررات تهیه دارو در ترکیه'
+              : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
