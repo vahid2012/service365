@@ -1,226 +1,118 @@
 
 ---
-import { SITE } from '../data/site';
+const currentYear = new Date().getFullYear();
+
+const groups = [
+  {
+    title: 'تعمیرات و خدمات',
+    links: [
+      { label: 'تعمیر یخچال ارومیه', href: '/نمایندگی-تعمیر-یخچال-ارومیه/' },
+      { label: 'تعمیر لباسشویی ارومیه', href: '/نمایندگی-تعمیر-لباسشویی-ارومیه/' },
+      { label: 'تعمیر تلویزیون ارومیه', href: '/تعمیر-تلویزیون-در-ارومیه/' },
+      { label: 'تعمیر کولر گازی ارومیه', href: '/تعمیر-کولر-گازی-در-ارومیه/' },
+    ],
+  },
+  {
+    title: 'گردشگری و سفر',
+    links: [
+      { label: 'گردشگری پزشکی ارومیه', href: '/گردشگری-پزشکی-ارومیه/' },
+      { label: 'تور وان از ارومیه', href: '/تور-وان-از-ارومیه/' },
+      { label: 'تورهای تفریحی استانبول', href: '/تورهای-تفریحی-استانبول/' },
+      { label: 'بلیط قطار ارومیه به مشهد', href: '/بلیط-قطار-ارومیه-به-مشهد/' },
+    ],
+  },
+  {
+    title: 'سایر خدمات',
+    links: [
+      { label: 'خرید دارو از ترکیه', href: '/خرید-دارو-از-ترکیه/' },
+      { label: 'سفارش دارو از ترکیه', href: '/سفارش-دارو-از-ترکیه/' },
+      { label: 'امداد خودرو سمنان', href: '/امداد-خودرو-سمنان-ابراهیم-همتی/' },
+      { label: 'شماره امداد خودرو سمنان', href: '/شماره-امداد-خودرو-سمنان/' },
+    ],
+  },
+];
+
+const relatedSites = [
+  { label: 'امداد خودرو سمنان', href: 'https://emdadkhoro-semnan.ir/' },
+  { label: 'کوتجیار', href: 'https://kotajyar.ir/' },
+  { label: 'خدمات سمنان', href: 'https://semnan-service.ir/' },
+  { label: 'تعمیرات نیشابور', href: 'https://neyshabur-repair.ir/' },
+  { label: 'خدمات آمل', href: 'https://amol-service.ir/' },
+];
 ---
 
-<footer class="site-footer">
+<footer class="mt-20 bg-slate-950 text-slate-300" dir="rtl">
   <div class="container-site">
+    <div class="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
 
-    <div class="footer-grid">
-
-      <div class="footer-about">
-        <a href="/" class="footer-brand">
-          <span class="brand-mark">365</span>
-          <strong>{SITE.nameFa}</strong>
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-flex items-center gap-3">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-400 text-lg font-black text-white">
+            ۳۶۵
+          </span>
+          <span class="text-2xl font-black text-white">سرویس ۳۶۵</span>
         </a>
 
-        <p>
-          سرویس ۳۶۵ بستری برای معرفی و دسترسی به خدمات متنوع،
-          تخصصی و کاربردی است. هدف ما ساده‌تر کردن مسیر ارتباط
-          مشتریان با ارائه‌دهندگان خدمات است.
+        <p class="mt-5 max-w-md text-sm leading-8 text-slate-400">
+          سرویس ۳۶۵ بستری برای معرفی و ارتباط با خدمات متنوع در حوزه تعمیرات،
+          امداد و حمل‌ونقل، گردشگری و خدمات مرتبط است. برای دریافت اطلاعات هر
+          خدمت، صفحه تخصصی همان خدمت را بررسی کنید و از راه ارتباطی درج‌شده
+          در آن استفاده کنید.
         </p>
 
-        <span class="footer-tagline">
-          خدمات تخصصی، دسترسی آسان، انتخاب آگاهانه
-        </span>
-      </div>
-
-      <div class="footer-links">
-        <h3>دسترسی سریع</h3>
-        <a href="/">صفحه اصلی</a>
-        <a href="/#services">خدمات</a>
-        <a href="/#about">درباره ما</a>
-        <a href="/#contact">تماس با ما</a>
-      </div>
-
-      <div class="footer-contact">
-        <h3>ارتباط با بخش‌های خدمات</h3>
-
-        <div class="contact-item">
-          <strong>گردشگری و تور</strong>
-          <a href={`tel:${SITE.contacts.tourism.phone}`} dir="ltr">
-            {SITE.contacts.tourism.phone}
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="tel:09032486073" class="rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-500">
+            تماس خدمات
           </a>
-          <a
-            href={SITE.contacts.tourism.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ارتباط در واتساپ
-          </a>
-        </div>
-
-        <div class="contact-item">
-          <strong>دارو</strong>
-          <a
-            href={SITE.contacts.medicine.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            فقط واتساپ: {SITE.contacts.medicine.whatsapp}
-          </a>
-        </div>
-
-        <div class="contact-item">
-          <strong>سایر خدمات</strong>
-          <a href={`tel:${SITE.contacts.general.phone}`} dir="ltr">
-            {SITE.contacts.general.phone}
+          <a href="https://wa.me/989032486073" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-700 px-4 py-3 text-sm font-bold text-white transition hover:border-green-500 hover:text-green-400">
+            واتساپ
           </a>
         </div>
       </div>
 
+      <!-- Link groups -->
+      {groups.map((group) => (
+        <div>
+          <h2 class="mb-5 text-base font-extrabold text-white">{group.title}</h2>
+          <ul class="space-y-3">
+            {group.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm leading-7 text-slate-400 transition hover:text-cyan-400">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
 
-    <div class="footer-bottom">
-      <p>
-        © {new Date().getFullYear()} {SITE.nameFa}.
-        تمامی حقوق محفوظ است.
-      </p>
-      <a href="#top">بازگشت به بالای صفحه ↑</a>
+    <!-- Related websites -->
+    <div class="border-t border-slate-800 py-8">
+      <h2 class="mb-5 text-sm font-extrabold text-white">وب‌سایت‌های مرتبط</h2>
+      <div class="flex flex-wrap gap-x-7 gap-y-3">
+        {relatedSites.map((site) => (
+          <a
+            href={site.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-slate-400 transition hover:text-cyan-400"
+          >
+            {site.label}
+          </a>
+        ))}
+      </div>
     </div>
 
+    <!-- Bottom -->
+    <div class="flex flex-col gap-4 border-t border-slate-800 py-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
+      <p>© {currentYear} سرویس ۳۶۵. تمامی حقوق محفوظ است.</p>
+      <div class="flex flex-wrap gap-5">
+        <a href="/" class="transition hover:text-white">صفحه اصلی</a>
+        <a href="/#services" class="transition hover:text-white">خدمات</a>
+        <a href="/#contact" class="transition hover:text-white">ارتباط با ما</a>
+      </div>
+    </div>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    margin-top: 60px;
-    padding-top: 55px;
-    color: #dbeafe;
-    background: #102d49;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr 1fr;
-    gap: 48px;
-    padding-bottom: 42px;
-  }
-
-  .footer-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: #fff;
-    font-size: 20px;
-  }
-
-  .brand-mark {
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: #2563eb;
-    color: white;
-    font-weight: 900;
-    direction: ltr;
-  }
-
-  .footer-about p {
-    max-width: 430px;
-    margin-top: 20px;
-    color: #cbd5e1;
-    font-size: 14px;
-    line-height: 2.2;
-  }
-
-  .footer-tagline {
-    color: #93c5fd;
-    font-size: 13px;
-  }
-
-  .footer-links,
-  .footer-contact {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 13px;
-  }
-
-  .footer-links h3,
-  .footer-contact h3 {
-    margin: 0 0 9px;
-    color: #fff;
-    font-size: 16px;
-  }
-
-  .footer-links a {
-    color: #cbd5e1;
-    font-size: 14px;
-  }
-
-  .footer-links a:hover,
-  .footer-bottom a:hover {
-    color: #93c5fd;
-  }
-
-  .contact-item {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgb(255 255 255 / 12%);
-  }
-
-  .contact-item strong {
-    color: #fff;
-    font-size: 14px;
-  }
-
-  .contact-item a {
-    color: #bfdbfe;
-    font-size: 13px;
-  }
-
-  .contact-item a:hover {
-    color: #fff;
-  }
-
-  .footer-bottom {
-    min-height: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    border-top: 1px solid rgb(255 255 255 / 15%);
-  }
-
-  .footer-bottom p,
-  .footer-bottom a {
-    color: #cbd5e1;
-    font-size: 12px;
-  }
-
-  @media (max-width: 800px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 35px 20px;
-    }
-
-    .footer-about {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 30px;
-    }
-
-    .footer-about {
-      grid-column: auto;
-    }
-
-    .footer-bottom {
-      align-items: flex-start;
-      flex-direction: column;
-      justify-content: center;
-      padding-block: 15px;
-      gap: 5px;
-    }
-  }
-</style>
