@@ -4,26 +4,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContacts from '../components/FloatingContacts.astro';
+import { SITE } from '../data/site';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
-  return urls
-    .filter((page) => page.slug && page.slug.trim() !== '')
-    .map((page) => ({
-      params: { slug: page.slug },
-      props: { page }
-    }));
+  return urls.map((page) => ({
+    params: { slug: page.slug },
+    props: { page }
+  }));
 }
 
 const { page } = Astro.props;
 
-const title = page.title || 'خدمات تخصصی سرویس ۳۶۵';
+const title = page.title;
+const slug = page.slug;
 
 const isTourism =
-  /گردشگری|تور|مسافرت|سفر/.test(title);
+  /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 
 const isMedicine =
-  /دارو|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالو|ناباروری/.test(title);
+  /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
+
+const isRoadside =
+  /امداد خودرو/.test(title);
+
+const isRepair =
+  /تعمیر|تعمیرات|نمایندگی|لوازم خانگی|یخچال|لباسشویی|تلویزیون|کولر|پکیج|آبگرمکن|هود|ماکروویو|کامپیوتر|دوربین/.test(title);
 
 const serviceType = isTourism
   ? 'tourism'
@@ -31,10 +37,45 @@ const serviceType = isTourism
     ? 'medicine'
     : 'general';
 
-const description =
-  `راهنما و اطلاعات مرتبط با ${title}. برای دریافت اطلاعات بیشتر و ارتباط با سرویس ۳۶۵ از راه‌های تماس این صفحه استفاده کنید.`;
+const category = isTourism
+  ? 'گردشگری و حمل‌ونقل'
+  : isMedicine
+    ? 'دارو و خدمات مرتبط'
+    : isRoadside
+      ? 'امداد خودرو'
+      : isRepair
+        ? 'تعمیرات و خدمات فنی'
+        : 'خدمات تخصصی';
 
-const canonical = new URL(Astro.url.pathname, 'https://service365.ir').href;
+const description =
+  `اطلاعات و راهنمای ${title}. آشنایی با نکات مهم، شرایط دریافت خدمات و راه‌های ارتباط با سرویس ۳۶۵.`;
+
+const canonical = new URL(
+  Astro.url.pathname,
+  SITE.url
+).href;
+
+const intro = isMedicine
+  ? `در این صفحه اطلاعات مرتبط با «${title}» ارائه می‌شود. تهیه و جابه‌جایی دارو تابع قوانین کشور مبدأ و مقصد، ضوابط گمرکی و مقررات دارویی است. پیش از هرگونه اقدام، نسخه معتبر، مجوزهای لازم و امکان قانونی تأمین دارو باید بررسی شود.`
+  : isTourism
+    ? `در این صفحه اطلاعات مرتبط با «${title}» را بررسی می‌کنیم. شرایط سفر، مسیر، مدارک موردنیاز، زمان‌بندی و هزینه‌ها ممکن است تغییر کنند؛ بنابراین پیش از رزرو یا حرکت، جزئیات را استعلام کنید.`
+    : isRoadside
+      ? `این صفحه به موضوع «${title}» اختصاص دارد. پیش از درخواست امداد خودرو، محدوده پوشش، نوع خودرو، نوع خرابی و هزینه خدمات را با ارائه‌دهنده هماهنگ کنید.`
+      : isRepair
+        ? `این صفحه راهنمای موضوع «${title}» است. پیش از انتخاب تعمیرکار یا مرکز خدمات، نوع دستگاه، مدل، شرح خرابی، محدوده ارائه خدمات و هزینه احتمالی را بررسی کنید.`
+        : `در این صفحه اطلاعات مرتبط با «${title}» و نکات مهم پیش از دریافت خدمات ارائه می‌شود.`;
+
+const phone = serviceType === 'tourism'
+  ? SITE.contacts.tourism.phone
+  : SITE.contacts.general.phone;
+
+const phoneUrl = phone ? `tel:${phone}` : null;
+
+const whatsappUrl = serviceType === 'tourism'
+  ? SITE.contacts.tourism.whatsappUrl
+  : serviceType === 'medicine'
+    ? SITE.contacts.medicine.whatsappUrl
+    : null;
 ---
 
 <BaseLayout
@@ -42,183 +83,136 @@ const canonical = new URL(Astro.url.pathname, 'https://service365.ir').href;
   description={description}
   canonical={canonical}
 >
-  <div id="top" dir="rtl">
-    <Header />
+  <Header />
 
-    <main>
-      <section class="page-hero">
-        <div class="container-site">
-          <div class="breadcrumb">
-            <a href="/">صفحه اصلی</a>
-            <span>/</span>
-            <span>{title}</span>
+  <main class="min-h-screen bg-slate-50">
+    <section class="bg-gradient-to-l from-blue-950 to-blue-800 py-14 text-white">
+      <div class="container-site">
+        <div class="mb-5 text-sm text-blue-200">
+          <a href="/" class="hover:text-white">صفحه اصلی</a>
+          <span class="mx-2">/</span>
+          <span>{category}</span>
+        </div>
+
+        <div class="max-w-3xl">
+          <span class="mb-4 inline-block rounded-full bg-white/10 px-4 py-2 text-sm">
+            {category}
+          </span>
+
+          <h1 class="text-2xl font-extrabold leading-relaxed md:text-4xl">
+            {title}
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-sm leading-8 text-blue-100 md:text-base">
+            راهنمای اطلاعات و ارتباط برای موضوع {title}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-site py-12">
+      <div class="grid gap-8 lg:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2 md:p-9">
+          <h2 class="mb-5 text-xl font-bold text-slate-900">
+            درباره {title}
+          </h2>
+
+          <p class="text-justify leading-9 text-slate-700">
+            {intro}
+          </p>
+
+          <div class="my-8 rounded-xl border border-blue-100 bg-blue-50 p-5">
+            <h2 class="mb-3 font-bold text-blue-950">
+              پیش از دریافت خدمات به چه نکاتی توجه کنیم؟
+            </h2>
+
+            <ul class="list-disc space-y-3 pr-5 text-sm leading-7 text-slate-700">
+              <li>شرایط و جزئیات خدمت موردنظر را دقیق بررسی کنید.</li>
+              <li>هزینه، زمان انجام کار و محدوده ارائه خدمات را پیش از توافق بپرسید.</li>
+              <li>مدارک، مجوزها و شرایط قانونی مرتبط را بررسی کنید.</li>
+              <li>پیش از پرداخت وجه، هویت و اعتبار ارائه‌دهنده خدمت را احراز کنید.</li>
+            </ul>
           </div>
 
-          <div class="hero-content">
-            <span class="eyebrow">Service365</span>
-            <h1>{title}</h1>
+          <h2 class="mb-4 text-xl font-bold text-slate-900">
+            دریافت اطلاعات بیشتر
+          </h2>
 
-            <p>
-              در این صفحه اطلاعات و راهنمای مرتبط با
-              <strong>{title}</strong>
-              ارائه می‌شود. برای دریافت راهنمایی بیشتر و بررسی
-              شرایط ارائه خدمت، می‌توانید با سرویس ۳۶۵ ارتباط بگیرید.
+          <p class="text-justify leading-8 text-slate-600">
+            برای کسب اطلاعات بیشتر درباره این موضوع می‌توانید از راه ارتباطی درج‌شده در این صفحه استفاده کنید. پیش از ثبت سفارش، شرایط و امکان ارائه خدمت را استعلام کنید.
+          </p>
+
+          {#if isMedicine}
+            <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
+              توجه: این صفحه جایگزین نظر پزشک یا داروساز نیست. فروش، واردات و انتقال دارو باید مطابق مقررات رسمی و با مجوزهای لازم انجام شود. تأمین دارو بدون بررسی قانونی و پزشکی تضمین نمی‌شود.
+            </p>
+          {/if}
+
+          {#if isRoadside}
+            <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
+              توجه: نام اشخاص یا مراکز در عنوان صفحه به معنی تأیید نمایندگی، مالکیت یا پوشش قطعی خدمات نیست. اطلاعات ارائه‌دهنده و محدوده فعالیت را پیش از درخواست بررسی کنید.
+            </p>
+          {/if}
+        </article>
+
+        <aside class="space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-3 text-lg font-bold text-slate-900">
+              ارتباط با سرویس ۳۶۵
+            </h2>
+
+            <p class="mb-5 text-sm leading-7 text-slate-600">
+              برای استعلام شرایط و دریافت اطلاعات بیشتر از راه ارتباطی مرتبط استفاده کنید.
             </p>
 
-            <a href="#contact" class="btn-primary">
-              دریافت اطلاعات و راهنمایی
+            {#if phoneUrl}
+              <a
+                href={phoneUrl}
+                class="mb-3 flex w-full items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white transition hover:bg-blue-800"
+              >
+                تماس تلفنی {phone}
+              </a>
+            {/if}
+
+            {#if whatsappUrl}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center rounded-xl bg-green-600 px-5 py-3 font-bold text-white transition hover:bg-green-700"
+              >
+                ارتباط از طریق واتساپ
+              </a>
+            {/if}
+
+            {#if serviceType === 'general'}
+              <p class="mt-3 text-xs leading-6 text-slate-500">
+                شماره تماس سایر خدمات: {SITE.contacts.general.phone}
+              </p>
+            {/if}
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-3 font-bold text-slate-900">
+              سرویس ۳۶۵
+            </h2>
+
+            <p class="text-sm leading-8 text-slate-600">
+              سرویس ۳۶۵ بستری برای معرفی و دسترسی به اطلاعات خدمات متنوع است. پیش از استفاده از هر خدمت، شرایط، اعتبار و جزئیات آن را بررسی کنید.
+            </p>
+
+            <a
+              href="/"
+              class="mt-4 inline-block font-bold text-blue-700 hover:text-blue-900"
+            >
+              بازگشت به صفحه اصلی ←
             </a>
           </div>
-        </div>
-      </section>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-      <section class="content-section">
-        <div class="container-site">
-          <article class="content-card">
-            <h2>درباره {title}</h2>
-
-            <p>
-              انتخاب آگاهانه خدمات نیازمند بررسی اطلاعات،
-              شرایط ارائه خدمت و جزئیات موردنیاز است.
-              پیش از اقدام، اطلاعات مربوط به نوع خدمت،
-              محدوده ارائه، هزینه و شرایط انجام آن را بررسی کنید.
-            </p>
-
-            <p>
-              سرویس ۳۶۵ بستری برای دسترسی آسان‌تر به اطلاعات
-              خدمات متنوع و برقراری ارتباط با بخش مرتبط است.
-              برای دریافت اطلاعات تکمیلی درباره این موضوع،
-              از راه ارتباطی درج‌شده در همین صفحه استفاده کنید.
-            </p>
-
-            <div class="notice">
-              <strong>توجه:</strong>
-              شرایط، هزینه و امکان ارائه هر خدمت باید پیش از
-              ثبت درخواست و با مسئول مربوطه بررسی و تأیید شود.
-            </div>
-          </article>
-
-          <section id="contact" class="contact-section">
-            <h2>ارتباط و دریافت اطلاعات</h2>
-            <p>
-              برای پیگیری موضوع «{title}» از راه ارتباطی
-              متناسب با این خدمت استفاده کنید.
-            </p>
-            <FloatingContacts serviceType={serviceType} />
-          </section>
-        </div>
-      </section>
-    </main>
-
-    <Footer />
-  </div>
+  <Footer />
+  <FloatingContacts serviceType={serviceType} />
 </BaseLayout>
-
-<style>
-  .page-hero {
-    padding: 28px 0 55px;
-    background: linear-gradient(135deg, #edf4fa, #f8fafc);
-  }
-
-  .breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 35px;
-    color: #64748b;
-    font-size: 13px;
-  }
-
-  .breadcrumb a {
-    color: #2563a6;
-    text-decoration: none;
-  }
-
-  .hero-content {
-    max-width: 850px;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: #2563a6;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  h1 {
-    margin: 0 0 20px;
-    color: #123b63;
-    font-size: clamp(26px, 4vw, 40px);
-    line-height: 1.8;
-  }
-
-  .hero-content p,
-  .content-card p,
-  .contact-section p {
-    color: #475569;
-    font-size: 16px;
-    line-height: 2.2;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 12px 23px;
-    border-radius: 9px;
-    background: #123b63;
-    color: white;
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .content-section {
-    padding: 55px 0 75px;
-  }
-
-  .content-card {
-    padding: 28px;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    background: white;
-  }
-
-  .content-card h2,
-  .contact-section h2 {
-    color: #123b63;
-    font-size: 23px;
-    line-height: 1.8;
-  }
-
-  .notice {
-    margin-top: 25px;
-    padding: 16px;
-    border-right: 4px solid #d69e36;
-    border-radius: 8px;
-    background: #fffbeb;
-    color: #78350f;
-    line-height: 2;
-  }
-
-  .contact-section {
-    margin-top: 35px;
-    padding: 25px;
-    border-radius: 16px;
-    background: #f1f5f9;
-  }
-
-  @media (max-width: 640px) {
-    .page-hero {
-      padding: 20px 0 35px;
-    }
-
-    .content-section {
-      padding: 35px 0 50px;
-    }
-
-    .content-card,
-    .contact-section {
-      padding: 20px;
-    }
-  }
-</style>
