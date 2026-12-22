@@ -1,260 +1,191 @@
 
 ---
-import { SITE } from '../data/site';
-
 const navigation = [
-  { label: 'خانه', href: '/' },
-  { label: 'خدمات', href: '/#services' },
-  { label: 'درباره ما', href: '/#about' },
-  { label: 'تماس با ما', href: '/#contact' }
+  { label: 'صفحه اصلی', href: '/' },
+  {
+    label: 'تعمیرات و خدمات',
+    items: [
+      { label: 'تعمیر لوازم خانگی ارومیه', href: '/نمایندگی-تعمیر-یخچال-ارومیه/' },
+      { label: 'تعمیر لباسشویی ارومیه', href: '/نمایندگی-تعمیر-لباسشویی-ارومیه/' },
+      { label: 'تعمیر تلویزیون ارومیه', href: '/تعمیر-تلویزیون-در-ارومیه/' },
+      { label: 'تعمیر کولر گازی ارومیه', href: '/تعمیر-کولر-گازی-در-ارومیه/' },
+      { label: 'تعمیرات لوازم خانگی آمل', href: '/نمایندگی-یخچال-در-آمل/' },
+      { label: 'تعمیرات لوازم خانگی بروجرد', href: '/نمایندگی-لباسشویی-بروجرد/' },
+      { label: 'همه خدمات تعمیرات', href: '/#services' },
+    ],
+  },
+  {
+    label: 'امداد و حمل‌ونقل',
+    items: [
+      { label: 'امداد خودرو سمنان', href: '/امداد-خودرو-سمنان-ابراهیم-همتی/' },
+      { label: 'شماره امداد خودرو سمنان', href: '/شماره-امداد-خودرو-سمنان/' },
+      { label: 'خدمات امداد خودرو', href: 'https://emdadkhoro-semnan.ir/' },
+    ],
+  },
+  {
+    label: 'گردشگری و سفر',
+    items: [
+      { label: 'گردشگری پزشکی ارومیه', href: '/گردشگری-پزشکی-ارومیه/' },
+      { label: 'تور وان از ارومیه', href: '/تور-وان-از-ارومیه/' },
+      { label: 'تور استانبول', href: '/تورهای-تفریحی-استانبول/' },
+      { label: 'بلیط قطار ارومیه به مشهد', href: '/بلیط-قطار-ارومیه-به-مشهد/' },
+      { label: 'سفر ارومیه به فرودگاه وان', href: '/ماشین-از-ارومیه-به-فرودگاه-وان-ترکیه/' },
+    ],
+  },
+  {
+    label: 'خدمات دارویی',
+    items: [
+      { label: 'خرید دارو از ترکیه', href: '/خرید-دارو-از-ترکیه/' },
+      { label: 'سفارش دارو از ترکیه', href: '/سفارش-دارو-از-ترکیه/' },
+      { label: 'داروخانه استانبول', href: '/داروخانه-استانبول/' },
+      { label: 'خرید داروی خارجی', href: '/خرید-داروی-خارجی/' },
+    ],
+  },
+];
+
+const serviceSites = [
+  { label: 'کوتجیار', href: 'https://kotajyar.ir/' },
+  { label: 'خدمات سمنان', href: 'https://semnan-service.ir/' },
+  { label: 'تعمیرات نیشابور', href: 'https://neyshabur-repair.ir/' },
+  { label: 'خدمات آمل', href: 'https://amol-service.ir/' },
 ];
 ---
 
-<header class="site-header">
-  <div class="container-site header-inner">
-
-    <a href="/" class="brand" aria-label="صفحه اصلی سرویس ۳۶۵">
-      <span class="brand-mark">365</span>
-      <span class="brand-text">
-        <strong>{SITE.nameFa}</strong>
-        <small>مرجع معرفی خدمات تخصصی</small>
-      </span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="منوی اصلی">
-      {navigation.map((item) => (
-        <a href={item.href}>{item.label}</a>
-      ))}
-    </nav>
-
-    <div class="header-actions">
-      <a
-        class="header-phone"
-        href={`tel:${SITE.contacts.general.phone}`}
-        dir="ltr"
-        aria-label="تماس تلفنی"
-      >
-        <span class="phone-icon">☎</span>
-        <span>{SITE.contacts.general.phone}</span>
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md" dir="rtl">
+  <div class="container-site">
+    <div class="flex min-h-[76px] items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="/" class="flex shrink-0 items-center gap-3" aria-label="سرویس ۳۶۵، صفحه اصلی">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-cyan-500 text-xl font-black text-white shadow-lg shadow-blue-900/20">
+          ۳۶۵
+        </span>
+        <span class="flex flex-col">
+          <span class="text-xl font-black tracking-tight text-slate-900">سرویس ۳۶۵</span>
+          <span class="mt-0.5 text-[10px] font-medium text-slate-500">خدمات، تعمیرات و گردشگری</span>
+        </span>
       </a>
 
-      <details class="mobile-menu">
-        <summary aria-label="باز کردن منو">
-          <span></span>
-          <span></span>
-          <span></span>
+      <!-- Desktop navigation -->
+      <nav class="hidden items-center gap-1 xl:flex" aria-label="منوی اصلی">
+        {navigation.map((item) => (
+          item.items ? (
+            <div class="group relative">
+              <button
+                type="button"
+                class="flex items-center gap-1 rounded-xl px-3 py-3 text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+                aria-haspopup="true"
+              >
+                {item.label}
+                <svg class="h-4 w-4 transition group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div class="invisible absolute right-0 top-full z-50 w-64 translate-y-2 rounded-2xl border border-slate-100 bg-white p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                {item.items.map((subItem) => (
+                  <a
+                    href={subItem.href}
+                    class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+                  >
+                    {subItem.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class="rounded-xl px-3 py-3 text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
+            >
+              {item.label}
+            </a>
+          )
+        ))}
+
+        <div class="group relative">
+          <button type="button" class="flex items-center gap-1 rounded-xl px-3 py-3 text-sm font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700">
+            شبکه سایت‌ها
+            <svg class="h-4 w-4 transition group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="invisible absolute right-0 top-full z-50 w-56 translate-y-2 rounded-2xl border border-slate-100 bg-white p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            {serviceSites.map((site) => (
+              <a href={site.href} target="_blank" rel="noopener noreferrer" class="block rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-700">
+                {site.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      <!-- Desktop contact -->
+      <div class="hidden shrink-0 items-center gap-2 xl:flex">
+        <a href="tel:09032486073" class="rounded-xl bg-blue-700 px-4 py-3 text-sm font-bold text-white shadow-md shadow-blue-700/20 transition hover:bg-blue-800">
+          تماس با ما
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <details class="relative xl:hidden">
+        <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span class="sr-only">باز کردن منو</span>
         </summary>
 
-        <nav class="mobile-nav" aria-label="منوی موبایل">
-          {navigation.map((item) => (
-            <a href={item.href}>{item.label}</a>
-          ))}
-          <a
-            href={`tel:${SITE.contacts.general.phone}`}
-            dir="ltr"
-            class="mobile-call"
-          >
-            تماس با ما: {SITE.contacts.general.phone}
-          </a>
-        </nav>
+        <div class="absolute left-0 top-[calc(100%+14px)] z-50 max-h-[75vh] w-[min(88vw,360px)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
+          <nav class="flex flex-col gap-1" aria-label="منوی موبایل">
+            <a href="/" class="rounded-xl px-4 py-3 text-sm font-bold text-slate-800 hover:bg-blue-50 hover:text-blue-700">
+              صفحه اصلی
+            </a>
+
+            {navigation.filter((item) => item.items).map((item) => (
+              <details class="group rounded-xl border-b border-slate-100 last:border-0">
+                <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-slate-800 [&::-webkit-details-marker]:hidden">
+                  {item.label}
+                  <svg class="h-4 w-4 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                  </svg>
+                </summary>
+                <div class="mb-2 mr-3 border-r-2 border-blue-100 pr-3">
+                  {item.items.map((subItem) => (
+                    <a href={subItem.href} class="block rounded-lg px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-700">
+                      {subItem.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ))}
+
+            <details class="group rounded-xl border-b border-slate-100">
+              <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-slate-800 [&::-webkit-details-marker]:hidden">
+                شبکه سایت‌ها
+                <svg class="h-4 w-4 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+              </summary>
+              <div class="mb-2 mr-3 border-r-2 border-blue-100 pr-3">
+                {serviceSites.map((site) => (
+                  <a href={site.href} target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-700">
+                    {site.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+
+            <a href="tel:09032486073" class="mt-3 rounded-xl bg-blue-700 px-4 py-3 text-center text-sm font-bold text-white">
+              تماس با ما
+            </a>
+            <a href="https://wa.me/989032486073" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-green-600 px-4 py-3 text-center text-sm font-bold text-white">
+              واتساپ خدمات دارویی
+            </a>
+            <a href="https://wa.me/989143403431" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-slate-100 px-4 py-3 text-center text-sm font-bold text-slate-700">
+              واتساپ گردشگری و تور
+            </a>
+          </nav>
+        </div>
       </details>
     </div>
-
   </div>
 </header>
-
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgb(255 255 255 / 96%);
-    border-bottom: 1px solid #e8edf4;
-    backdrop-filter: blur(12px);
-  }
-
-  .header-inner {
-    min-height: 78px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    flex-shrink: 0;
-  }
-
-  .brand-mark {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    color: #fff;
-    background: #123b63;
-    font-size: 19px;
-    font-weight: 900;
-    direction: ltr;
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.7;
-  }
-
-  .brand-text strong {
-    color: #123b63;
-    font-size: 18px;
-    font-weight: 900;
-  }
-
-  .brand-text small {
-    color: #64748b;
-    font-size: 11px;
-  }
-
-  .desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-  }
-
-  .desktop-nav a {
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-    transition: color 0.2s;
-  }
-
-  .desktop-nav a:hover {
-    color: #2563eb;
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .header-phone {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: 11px;
-    color: #fff;
-    background: #123b63;
-    font-size: 13px;
-    font-weight: 700;
-    direction: ltr;
-    white-space: nowrap;
-  }
-
-  .phone-icon {
-    font-size: 16px;
-  }
-
-  .mobile-menu {
-    display: none;
-    position: relative;
-  }
-
-  .mobile-menu summary {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .mobile-menu summary span {
-    width: 19px;
-    height: 2px;
-    border-radius: 5px;
-    background: #123b63;
-  }
-
-  .mobile-nav {
-    position: absolute;
-    top: 52px;
-    left: 0;
-    width: min(280px, calc(100vw - 32px));
-    display: flex;
-    flex-direction: column;
-    padding: 12px;
-    border: 1px solid #e8edf4;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 15px 35px rgb(15 23 42 / 12%);
-  }
-
-  .mobile-nav a {
-    padding: 12px;
-    border-radius: 8px;
-    color: #334155;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .mobile-nav a:hover {
-    background: #eff6ff;
-    color: #123b63;
-  }
-
-  .mobile-nav .mobile-call {
-    margin-top: 6px;
-    color: #fff;
-    background: #123b63;
-    text-align: center;
-  }
-
-  @media (max-width: 800px) {
-    .desktop-nav {
-      display: none;
-    }
-
-    .mobile-menu {
-      display: block;
-    }
-
-    .header-inner {
-      min-height: 68px;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-    }
-  }
-
-  @media (max-width: 420px) {
-    .header-phone {
-      padding: 9px;
-      font-size: 12px;
-    }
-
-    .brand-text small {
-      display: none;
-    }
-
-    .brand-text strong {
-      font-size: 16px;
-    }
-  }
-</style>
