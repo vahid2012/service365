@@ -7,6 +7,7 @@ import FloatingContacts from '../components/FloatingContacts.astro';
 import { SITE } from '../data/site';
 import { pageContent } from '../data/content';
 import { tourContent } from '../data/tour-content';
+import { transportContent } from '../data/transport-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -21,7 +22,10 @@ const { page } = Astro.props;
 const title = page.title;
 const slug = page.slug;
 
-const customContent = pageContent[slug] ?? tourContent[slug];
+const customContent =
+  pageContent[slug] ??
+  tourContent[slug] ??
+  transportContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -47,6 +51,8 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای گردشگری پزشکی در ارومیه؛ بررسی مراحل سفر درمانی، اقامت، حمل‌ونقل و نکات مهم انتخاب مرکز درمانی.';
 } else if (slug === 'تور-وان-از-ارومیه') {
   description = 'راهنمای تور وان از ارومیه؛ بررسی مسیر زمینی، مدارک سفر، روش‌های حمل‌ونقل، هزینه‌ها و اقامت در وان ترکیه.';
+} else if (slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق') {
+  description = 'راهنمای سفر زمینی از ارومیه به اربیل عراق؛ بررسی بلیط اتوبوس، مسیرهای احتمالی، مدارک سفر و نکات عبور مرزی.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -83,7 +89,9 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
   ? 'راهنمای برنامه‌ریزی سفر درمانی و خدمات گردشگری در ارومیه'
   : slug === 'تور-وان-از-ارومیه'
     ? 'راهنمای سفر زمینی از ارومیه به وان ترکیه'
-    : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+    : slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق'
+      ? 'راهنمای برنامه‌ریزی سفر زمینی از ارومیه به اربیل عراق'
+      : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
