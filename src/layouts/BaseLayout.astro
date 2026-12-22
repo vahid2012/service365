@@ -1,0 +1,72 @@
+
+---
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const {
+  title = SITE.seo.defaultTitle,
+  description = SITE.description,
+  canonical,
+  image = SITE.defaultImage,
+  noindex = false,
+  type = 'website'
+} = Astro.props;
+
+const pageTitle = title.includes(SITE.nameFa)
+  ? title
+  : `${title} | ${SITE.nameFa}`;
+
+const canonicalURL = canonical
+  ? new URL(canonical, SITE.url).toString()
+  : Astro.url.href;
+
+const imageURL = new URL(image, SITE.url).toString();
+
+const robots = noindex
+  ? 'noindex, nofollow'
+  : SITE.seo.robots;
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content={SITE.nameFa} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>
