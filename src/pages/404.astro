@@ -1,0 +1,95 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingContacts from '../components/FloatingContacts.astro';
+---
+
+<BaseLayout
+  title="صفحه پیدا نشد"
+  description="صفحه موردنظر شما در سرویس ۳۶۵ پیدا نشد. از صفحه اصلی وارد بخش خدمات شوید."
+  noindex={true}
+>
+  <div id="top" dir="rtl">
+    <Header />
+
+    <main class="error-page">
+      <div class="container-site error-content">
+        <div class="error-number">404</div>
+        <h1>این صفحه پیدا نشد!</h1>
+        <p>
+          ممکن است آدرس واردشده اشتباه باشد یا صفحه موردنظر
+          در دسترس نباشد. می‌توانید از صفحه اصلی، خدمات
+          موردنیاز خود را پیدا کنید.
+        </p>
+
+        <div class="error-actions">
+          <a href="/" class="home-button">بازگشت به صفحه اصلی</a>
+          <a href="/#services" class="services-button">مشاهده خدمات</a>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+    <FloatingContacts serviceType="general" />
+  </div>
+</BaseLayout>
+
+<style>
+  .error-page {
+    display: grid;
+    min-height: 65vh;
+    padding: 55px 20px;
+    place-items: center;
+    background: #f3f6f9;
+    text-align: center;
+  }
+
+  .error-content {
+    max-width: 650px;
+  }
+
+  .error-number {
+    color: #dce8f3;
+    font-size: clamp(90px, 18vw, 170px);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  h1 {
+    color: #123b63;
+    font-size: 30px;
+  }
+
+  p {
+    color: #64748b;
+    line-height: 2.2;
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .error-actions a {
+    padding: 13px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .home-button {
+    background: #123b63;
+    color: white;
+  }
+
+  .services-button {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #123b63;
+  }
+</style>
