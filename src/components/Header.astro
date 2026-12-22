@@ -1,0 +1,260 @@
+
+---
+import { SITE } from '../data/site';
+
+const navigation = [
+  { label: 'خانه', href: '/' },
+  { label: 'خدمات', href: '/#services' },
+  { label: 'درباره ما', href: '/#about' },
+  { label: 'تماس با ما', href: '/#contact' }
+];
+---
+
+<header class="site-header">
+  <div class="container-site header-inner">
+
+    <a href="/" class="brand" aria-label="صفحه اصلی سرویس ۳۶۵">
+      <span class="brand-mark">365</span>
+      <span class="brand-text">
+        <strong>{SITE.nameFa}</strong>
+        <small>مرجع معرفی خدمات تخصصی</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="منوی اصلی">
+      {navigation.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="header-phone"
+        href={`tel:${SITE.contacts.general.phone}`}
+        dir="ltr"
+        aria-label="تماس تلفنی"
+      >
+        <span class="phone-icon">☎</span>
+        <span>{SITE.contacts.general.phone}</span>
+      </a>
+
+      <details class="mobile-menu">
+        <summary aria-label="باز کردن منو">
+          <span></span>
+          <span></span>
+          <span></span>
+        </summary>
+
+        <nav class="mobile-nav" aria-label="منوی موبایل">
+          {navigation.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+          <a
+            href={`tel:${SITE.contacts.general.phone}`}
+            dir="ltr"
+            class="mobile-call"
+          >
+            تماس با ما: {SITE.contacts.general.phone}
+          </a>
+        </nav>
+      </details>
+    </div>
+
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgb(255 255 255 / 96%);
+    border-bottom: 1px solid #e8edf4;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: #fff;
+    background: #123b63;
+    font-size: 19px;
+    font-weight: 900;
+    direction: ltr;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.7;
+  }
+
+  .brand-text strong {
+    color: #123b63;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .brand-text small {
+    color: #64748b;
+    font-size: 11px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+  }
+
+  .desktop-nav a {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .desktop-nav a:hover {
+    color: #2563eb;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    color: #fff;
+    background: #123b63;
+    font-size: 13px;
+    font-weight: 700;
+    direction: ltr;
+    white-space: nowrap;
+  }
+
+  .phone-icon {
+    font-size: 16px;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: relative;
+  }
+
+  .mobile-menu summary {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu summary span {
+    width: 19px;
+    height: 2px;
+    border-radius: 5px;
+    background: #123b63;
+  }
+
+  .mobile-nav {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    width: min(280px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 15px 35px rgb(15 23 42 / 12%);
+  }
+
+  .mobile-nav a {
+    padding: 12px;
+    border-radius: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobile-nav a:hover {
+    background: #eff6ff;
+    color: #123b63;
+  }
+
+  .mobile-nav .mobile-call {
+    margin-top: 6px;
+    color: #fff;
+    background: #123b63;
+    text-align: center;
+  }
+
+  @media (max-width: 800px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .header-inner {
+      min-height: 68px;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .header-phone {
+      padding: 9px;
+      font-size: 12px;
+    }
+
+    .brand-text small {
+      display: none;
+    }
+
+    .brand-text strong {
+      font-size: 16px;
+    }
+  }
+</style>
