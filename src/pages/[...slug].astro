@@ -10,6 +10,7 @@ import { tourContent } from '../data/tour-content';
 import { transportContent } from '../data/transport-content';
 import { trainContent } from '../data/train-content';
 import { mashhadContent } from '../data/mashhad-content';
+import { istanbulContent } from '../data/istanbul-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -29,7 +30,8 @@ const customContent =
   tourContent[slug] ??
   transportContent[slug] ??
   trainContent[slug] ??
-  mashhadContent[slug];
+  mashhadContent[slug] ??
+  istanbulContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -61,6 +63,8 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای بلیط قطار ارومیه به مشهد؛ بررسی مسیرهای ریلی، ایستگاه‌ها، روش خرید بلیط و نکات برنامه‌ریزی سفر.';
 } else if (slug === 'تور-مشهد-از-ارومیه-با-قطار') {
   description = 'راهنمای تور مشهد از ارومیه با قطار؛ بررسی بلیط رفت‌وبرگشت، اقامت، هزینه سفر و برنامه زیارت و گردش.';
+} else if (slug === 'تورهای-تفریحی-استانبول') {
+  description = 'راهنمای تورهای تفریحی استانبول؛ آشنایی با جاذبه‌های تاریخی، گشت بسفر، مراکز خرید، هزینه‌ها و نکات برنامه‌ریزی سفر.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -103,7 +107,9 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
         ? 'راهنمای مسیر ریلی و تهیه بلیط سفر از ارومیه به مشهد'
         : slug === 'تور-مشهد-از-ارومیه-با-قطار'
           ? 'راهنمای برنامه‌ریزی سفر زیارتی و گردشگری از ارومیه به مشهد با قطار'
-          : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+          : slug === 'تورهای-تفریحی-استانبول'
+            ? 'راهنمای انتخاب تور تفریحی، گشت شهری و برنامه‌های گردشگری استانبول'
+            : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
@@ -180,6 +186,7 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
                       <h3 class="mb-2 font-bold text-slate-900">
                         {faq.question}
                       </h3>
+
                       <p class="text-sm leading-8 text-slate-700">
                         {faq.answer}
                       </p>
