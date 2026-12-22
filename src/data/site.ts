@@ -9,46 +9,53 @@ export const SITE = {
   locale: 'fa_IR',
   direction: 'rtl',
 
-  title: 'سرویس ۳۶۵ | خدمات تعمیرات و سرویس تخصصی',
+  title: 'سرویس ۳۶۵ | خدمات تخصصی و متنوع',
   description:
-    'مرجع معرفی خدمات تعمیرات لوازم خانگی، خدمات فنی و ساختمانی، خدمات مرتبط با ترکیه و سایر خدمات تخصصی.',
+    'معرفی و ارائه خدمات تخصصی در حوزه تعمیرات، خدمات فنی، گردشگری، تور، دارو و سایر خدمات.',
 
   tagline: 'خدمات تخصصی، دسترسی آسان، انتخاب آگاهانه',
 
   defaultImage: '/images/og-default.jpg',
-
   themeColor: '#123B63',
 
-  social: {
-    instagram: '',
-    telegram: '',
-    whatsapp: ''
-  },
+  contacts: {
+    tourism: {
+      phone: '09143403431',
+      whatsapp: '09143403431',
+      whatsappUrl: 'https://wa.me/989143403431',
+      label: 'تماس و واتساپ گردشگری و تور'
+    },
 
-  contact: {
-    phone: '',
-    mobile: '',
-    email: '',
-    address: ''
+    medicine: {
+      phone: null,
+      whatsapp: '09032486073',
+      whatsappUrl: 'https://wa.me/989032486073',
+      label: 'فقط واتساپ دارو'
+    },
+
+    general: {
+      phone: '09032486073',
+      whatsapp: null,
+      label: 'تماس تلفنی سایر خدمات'
+    }
   },
 
   seo: {
-    defaultTitle:
-      'سرویس ۳۶۵ | خدمات تعمیرات و سرویس تخصصی',
-
+    defaultTitle: 'سرویس ۳۶۵ | خدمات تخصصی',
     titleTemplate: '%s | سرویس ۳۶۵',
-
     robots: 'index, follow',
 
     keywords: [
+      'خدمات تخصصی',
       'تعمیرات لوازم خانگی',
       'تعمیر یخچال',
       'تعمیر لباسشویی',
       'تعمیر ظرفشویی',
       'تعمیر کولر گازی',
-      'خدمات فنی',
-      'خدمات ساختمانی',
-      'خدمات ترکیه'
+      'خدمات گردشگری',
+      'تور و مسافرت',
+      'دارو',
+      'خدمات فنی'
     ]
   }
 } as const;
@@ -63,6 +70,16 @@ export const SITE_CATEGORIES = [
     title: 'خدمات ترکیه',
     slug: 'turkey-services',
     description: 'معرفی خدمات و سرویس‌های مرتبط با ترکیه'
+  },
+  {
+    title: 'گردشگری و تور',
+    slug: 'tourism',
+    description: 'خدمات گردشگری، مسافرت و تور'
+  },
+  {
+    title: 'دارو و محصولات سلامت',
+    slug: 'medicine',
+    description: 'معرفی و ارتباط برای محصولات دارویی'
   },
   {
     title: 'خدمات فنی و ساختمانی',
