@@ -8,6 +8,8 @@ import { SITE } from '../data/site';
 import { pageContent } from '../data/content';
 import { tourContent } from '../data/tour-content';
 import { transportContent } from '../data/transport-content';
+import { trainContent } from '../data/train-content';
+import { mashhadContent } from '../data/mashhad-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -25,7 +27,9 @@ const slug = page.slug;
 const customContent =
   pageContent[slug] ??
   tourContent[slug] ??
-  transportContent[slug];
+  transportContent[slug] ??
+  trainContent[slug] ??
+  mashhadContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -53,6 +57,10 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای تور وان از ارومیه؛ بررسی مسیر زمینی، مدارک سفر، روش‌های حمل‌ونقل، هزینه‌ها و اقامت در وان ترکیه.';
 } else if (slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق') {
   description = 'راهنمای سفر زمینی از ارومیه به اربیل عراق؛ بررسی بلیط اتوبوس، مسیرهای احتمالی، مدارک سفر و نکات عبور مرزی.';
+} else if (slug === 'بلیط-قطار-ارومیه-به-مشهد') {
+  description = 'راهنمای بلیط قطار ارومیه به مشهد؛ بررسی مسیرهای ریلی، ایستگاه‌ها، روش خرید بلیط و نکات برنامه‌ریزی سفر.';
+} else if (slug === 'تور-مشهد-از-ارومیه-با-قطار') {
+  description = 'راهنمای تور مشهد از ارومیه با قطار؛ بررسی بلیط رفت‌وبرگشت، اقامت، هزینه سفر و برنامه زیارت و گردش.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -91,7 +99,11 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
     ? 'راهنمای سفر زمینی از ارومیه به وان ترکیه'
     : slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق'
       ? 'راهنمای برنامه‌ریزی سفر زمینی از ارومیه به اربیل عراق'
-      : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+      : slug === 'بلیط-قطار-ارومیه-به-مشهد'
+        ? 'راهنمای مسیر ریلی و تهیه بلیط سفر از ارومیه به مشهد'
+        : slug === 'تور-مشهد-از-ارومیه-با-قطار'
+          ? 'راهنمای برنامه‌ریزی سفر زیارتی و گردشگری از ارومیه به مشهد با قطار'
+          : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
