@@ -1,0 +1,212 @@
+---
+interface Props {
+  src?: string;
+  alt: string;
+  title: string;
+  subtitle?: string;
+  phone?: string;
+  label?: string;
+  caption?: string;
+  priority?: boolean;
+}
+
+const {
+  src = 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1400&q=85',
+  alt,
+  title,
+  subtitle = 'بررسی و ثبت درخواست از طریق Service365',
+  phone = '09032486073',
+  label = 'خدمات و اطلاعات دارویی',
+  caption,
+  priority = false
+} = Astro.props;
+---
+
+<figure class="content-image" aria-label={title}>
+  <div class="content-image__visual">
+    <img
+      src={src}
+      alt={alt}
+      title={title}
+      width="1400"
+      height="800"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+
+    <div class="content-image__overlay">
+      <span class="content-image__label">{label}</span>
+
+      <div class="content-image__content">
+        <h2>{title}</h2>
+        <p>{subtitle}</p>
+
+        <a
+          class="content-image__phone"
+          href={`https://wa.me/98${phone.replace(/^0/, '')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`ارتباط در واتساپ با شماره ${phone}`}
+        >
+          <span class="content-image__phone-icon" aria-hidden="true">☎</span>
+          <span>{phone}</span>
+        </a>
+      </div>
+
+      <span class="content-image__brand">SERVICE365</span>
+    </div>
+  </div>
+
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .content-image {
+    direction: rtl;
+    width: 100%;
+    margin: 30px 0;
+  }
+
+  .content-image__visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 230px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #172033;
+    isolation: isolate;
+  }
+
+  .content-image__visual img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .content-image__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(18px, 4vw, 38px);
+    color: #fff;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 20, 35, 0.18) 0%,
+        rgba(8, 20, 35, 0.72) 48%,
+        rgba(8, 20, 35, 0.94) 100%
+      );
+  }
+
+  .content-image__label {
+    align-self: flex-start;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+  }
+
+  .content-image__content {
+    max-width: 650px;
+  }
+
+  .content-image__content h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: clamp(21px, 3.5vw, 36px);
+    font-weight: 900;
+    line-height: 1.7;
+  }
+
+  .content-image__content p {
+    margin: 0 0 18px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(13px, 1.8vw, 16px);
+    line-height: 2;
+  }
+
+  .content-image__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border-radius: 10px;
+    background: #087f5b;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    direction: rtl;
+    transition: background 0.2s ease;
+  }
+
+  .content-image__phone:hover {
+    background: #066849;
+  }
+
+  .content-image__phone-icon {
+    font-size: 17px;
+  }
+
+  .content-image__brand {
+    position: absolute;
+    left: 18px;
+    bottom: 17px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .content-image figcaption {
+    margin-top: 9px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.9;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .content-image__visual {
+      aspect-ratio: 4 / 3;
+      min-height: 220px;
+      border-radius: 13px;
+    }
+
+    .content-image__overlay {
+      padding: 16px;
+    }
+
+    .content-image__content h2 {
+      font-size: 20px;
+    }
+
+    .content-image__content p {
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .content-image__phone {
+      padding: 9px 13px;
+      font-size: 13px;
+    }
+
+    .content-image__brand {
+      left: 12px;
+      bottom: 12px;
+      font-size: 9px;
+    }
+  }
+</style>
