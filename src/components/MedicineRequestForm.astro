@@ -1,0 +1,319 @@
+---
+interface Props {
+  variant?: 'import' | 'purchase';
+}
+
+const { variant = 'purchase' } = Astro.props;
+
+const isImport = variant === 'import';
+
+const title = isImport
+  ? 'درخواست بررسی واردات دارو'
+  : 'استعلام خرید و سفارش دارو';
+
+const description = isImport
+  ? 'مشخصات دارو و اطلاعات اولیه محموله را ارسال کنید تا امکان پیگیری درخواست بررسی شود.'
+  : 'مشخصات داروی موردنظر را ارسال کنید تا درخواست شما بررسی اولیه شود.';
+---
+
+<section class="medicine-request" aria-labelledby="medicine-request-title">
+  <div class="medicine-request__header">
+    <span class="medicine-request__eyebrow">ثبت درخواست دارویی</span>
+    <h2 id="medicine-request-title">{title}</h2>
+    <p>{description}</p>
+  </div>
+
+  <form class="medicine-request__form" data-medicine-form data-variant={variant}>
+    <div class="medicine-request__grid">
+      <label>
+        <span>نام دارو *</span>
+        <input
+          type="text"
+          name="medicine"
+          placeholder="نام ژنریک یا تجاری دارو"
+          required
+        />
+      </label>
+
+      <label>
+        <span>دوز یا قدرت دارو</span>
+        <input
+          type="text"
+          name="dose"
+          placeholder="مثلاً 20 میلی‌گرم"
+        />
+      </label>
+
+      <label>
+        <span>شکل دارویی</span>
+        <select name="form">
+          <option value="">انتخاب کنید</option>
+          <option value="قرص">قرص</option>
+          <option value="کپسول">کپسول</option>
+          <option value="آمپول">آمپول</option>
+          <option value="ویال">ویال</option>
+          <option value="شربت">شربت</option>
+          <option value="قطره">قطره</option>
+          <option value="سایر">سایر</option>
+        </select>
+      </label>
+
+      {#if isImport}
+        <label>
+          <span>شرکت سازنده</span>
+          <input
+            type="text"
+            name="manufacturer"
+            placeholder="نام تولیدکننده"
+          />
+        </label>
+
+        <label>
+          <span>کشور تولید</span>
+          <input
+            type="text"
+            name="country"
+            placeholder="مثلاً ترکیه"
+          />
+        </label>
+
+        <label>
+          <span>مقدار محموله</span>
+          <input
+            type="text"
+            name="quantity"
+            placeholder="تعداد، بسته یا حجم تقریبی"
+          />
+        </label>
+
+        <label class="medicine-request__full">
+          <span>اطلاعات تأمین‌کننده در ترکیه</span>
+          <input
+            type="text"
+            name="supplier"
+            placeholder="نام شرکت یا فروشنده، در صورت وجود"
+          />
+        </label>
+      {:else}
+        <label>
+          <span>مقدار موردنیاز</span>
+          <input
+            type="text"
+            name="quantity"
+            placeholder="تعداد یا مقدار موردنیاز"
+          />
+        </label>
+
+        <label>
+          <span>برند موردنظر</span>
+          <input
+            type="text"
+            name="brand"
+            placeholder="در صورت مشخص بودن"
+          />
+        </label>
+      {/if}
+
+      <label class="medicine-request__full">
+        <span>توضیحات تکمیلی</span>
+        <textarea
+          name="details"
+          rows="3"
+          placeholder="اطلاعات تکمیلی درخواست خود را بنویسید"
+        ></textarea>
+      </label>
+    </div>
+
+    <button type="submit" class="medicine-request__submit">
+      ارسال درخواست در واتساپ
+      <span aria-hidden="true">←</span>
+    </button>
+
+    <p class="medicine-request__notice">
+      ارسال درخواست به معنی تضمین موجودی، تأمین، واردات یا ترخیص دارو نیست.
+      بررسی و اقدامات اجرایی تابع ضوابط قانونی و شرایط هر محصول است.
+      لطفاً اطلاعات هویتی یا پزشکی حساس را در این فرم وارد نکنید.
+    </p>
+  </form>
+</section>
+
+<style>
+  .medicine-request {
+    direction: rtl;
+    margin: 36px 0;
+    padding: 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  }
+
+  .medicine-request__header {
+    margin-bottom: 24px;
+  }
+
+  .medicine-request__eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #087f5b;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .medicine-request__header h2 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 23px;
+    line-height: 1.7;
+  }
+
+  .medicine-request__header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .medicine-request__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .medicine-request__grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .medicine-request__grid label span {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .medicine-request__grid input,
+  .medicine-request__grid select,
+  .medicine-request__grid textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #172033;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .medicine-request__grid textarea {
+    resize: vertical;
+    min-height: 95px;
+  }
+
+  .medicine-request__grid input:focus,
+  .medicine-request__grid select:focus,
+  .medicine-request__grid textarea:focus {
+    border-color: #0b9670;
+    background: #fff;
+  }
+
+  .medicine-request__full {
+    grid-column: 1 / -1;
+  }
+
+  .medicine-request__submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 22px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 11px;
+    background: #087f5b;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .medicine-request__submit:hover {
+    background: #066849;
+  }
+
+  .medicine-request__notice {
+    margin: 15px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  @media (max-width: 600px) {
+    .medicine-request {
+      padding: 18px;
+    }
+
+    .medicine-request__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .medicine-request__full {
+      grid-column: auto;
+    }
+
+    .medicine-request__header h2 {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-medicine-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const variant = form.dataset.variant;
+
+      const fields: [string, string][] = [
+        ['نوع درخواست', variant === 'import' ? 'بررسی واردات دارو' : 'خرید یا سفارش دارو'],
+        ['نام دارو', String(data.get('medicine') || '')],
+        ['دوز', String(data.get('dose') || '')],
+        ['شکل دارویی', String(data.get('form') || '')],
+        ['مقدار', String(data.get('quantity') || '')],
+      ];
+
+      if (variant === 'import') {
+        fields.push(
+          ['شرکت سازنده', String(data.get('manufacturer') || '')],
+          ['کشور تولید', String(data.get('country') || '')],
+          ['تأمین‌کننده', String(data.get('supplier') || '')]
+        );
+      } else {
+        fields.push(['برند موردنظر', String(data.get('brand') || '')]);
+      }
+
+      fields.push(['توضیحات', String(data.get('details') || '')]);
+
+      const message = [
+        'سلام، درخواست جدید از سایت Service365 دارم:',
+        '',
+        ...fields
+          .filter(([, value]) => value.trim() !== '')
+          .map(([label, value]) => `${label}: ${value}`)
+      ].join('\n');
+
+      const whatsappUrl = `https://wa.me/989032486073?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>
