@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -56,6 +55,16 @@ const customContent =
   importMedicineContent[slug] ??
   tclContent[slug];
 
+// سازگار کردن ساختار محتوای بخش‌ها با قالب نمایش صفحه
+// پشتیبانی از هر دو ساختار heading/paragraphs و title/content
+const normalizedSections = (customContent?.sections ?? []).map((section) => ({
+  heading: section.heading ?? section.title ?? '',
+  paragraphs:
+    section.paragraphs ??
+    (section.content ? [section.content] : []),
+  bullets: section.bullets ?? []
+}));
+
 // تشخیص نوع صفحه بر اساس موضوع واقعی و اسلاگ
 const isMedicalTourism = slug === 'گردشگری-پزشکی-ارومیه';
 
@@ -68,7 +77,9 @@ const isTourism =
     `${title} ${slug}`
   );
 
-const isRoadside = /امداد خودرو/.test(`${title} ${slug}`);
+const isRoadside = /امداد خودرو|امداد-خودرو/.test(`${title} ${slug}`);
+
+const isTclRepair = slug.startsWith('نمایندگی-تلویزیون-tcl-در-');
 
 const isRepair =
   /تعمیر|تعمیرات|نمایندگی|لوازم خانگی|یخچال|لباسشویی|تلویزیون|کولر|پکیج|آبگرمکن|هود|ماکروویو|کامپیوتر|دوربین/.test(
@@ -135,18 +146,18 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
 } else if (slug === 'خرید-داروهای-کمیاب') {
   description =
     'راهنمای بررسی داروهای کمیاب خارجی و خاص؛ معرفی نام‌های ژنریک و تجاری، نسخه پزشکی، اصالت، شرایط نگهداری و ضوابط قانونی تهیه و انتقال دارو.';
-} else if (slug === 'نمایندگی-تی-سی-ال-در-آمل') {
+} else if (slug === 'نمایندگی-تلویزیون-tcl-در-آمل') {
   description =
     'تعمیر تلویزیون TCL در آمل؛ بررسی خرابی بک‌لایت، برد پاور، مین‌برد، مشکلات تصویر و تلویزیون هوشمند و هماهنگی خدمات تعمیر.';
-} else if (slug === 'نمایندگی-تی-سی-ال-در-چمستان') {
+} else if (slug === 'نمایندگی-تلویزیون-tcl-در-چمستان') {
   description =
     'تعمیر تلویزیون TCL در چمستان؛ عیب‌یابی روشن نشدن، قطع تصویر، خرابی بک‌لایت، برد و مشکلات تلویزیون هوشمند.';
-} else if (slug === 'نمایندگی-تی-سی-ال-در-نور') {
+} else if (slug === 'نمایندگی-تلویزیون-tcl-در-نور') {
   description =
-    'تعمیر تلویزیون TCL در نور مازندران؛ بررسی بک‌لایت، برد پاور، مین‌برد، خطوط تصویر و هماهنگی تعمیر در محل.';
+    'تعمیر تلویزیون TCL در نور مازندران؛ بررسی بک‌لایت، برد پاور، مین‌برد، خطوط تصویر و هماهنگی خدمات تعمیر.';
 }
 
-// عنوان سئوی متمایز برای جلوگیری از هم‌پوشانی صفحات اصلی دارویی
+// عنوان سئوی متمایز برای جلوگیری از هم‌پوشانی صفحات اصلی
 let seoTitle = title;
 
 if (slug === 'خرید-دارو-از-ترکیه') {
@@ -155,11 +166,11 @@ if (slug === 'خرید-دارو-از-ترکیه') {
   seoTitle = 'سفارش دارو از ترکیه | ثبت درخواست و استعلام دارو';
 } else if (slug === 'واردات-دارو-از-ترکیه') {
   seoTitle = 'واردات دارو از ترکیه | مجوزها و الزامات تجاری';
-} else if (slug === 'نمایندگی-تی-سی-ال-در-آمل') {
+} else if (slug === 'نمایندگی-تلویزیون-tcl-در-آمل') {
   seoTitle = 'تعمیر تلویزیون TCL در آمل | عیب‌یابی و خدمات تی سی ال';
-} else if (slug === 'نمایندگی-تی-سی-ال-در-چمستان') {
+} else if (slug === 'نمایندگی-تلویزیون-tcl-در-چمستان') {
   seoTitle = 'تعمیر تلویزیون TCL در چمستان | خدمات تی سی ال';
-} else if (slug === 'نمایندگی-تی-سی-ال-در-نور') {
+} else if (slug === 'نمایندگی-تلویزیون-tcl-در-نور') {
   seoTitle = 'تعمیر تلویزیون TCL در نور | عیب‌یابی تلویزیون تی سی ال';
 }
 
@@ -243,11 +254,11 @@ const heroDescription =
                               ? 'راهنمای شناسایی داروهای شیمی‌درمانی و ضدسرطان، اصالت، نسخه و شرایط نگهداری'
                               : slug === 'خرید-داروهای-کمیاب'
                                 ? 'راهنمای بررسی داروهای کمیاب خارجی، داروهای خاص، نسخه پزشکی و شرایط قانونی تهیه'
-                                : slug === 'نمایندگی-تی-سی-ال-در-آمل'
+                                : slug === 'نمایندگی-تلویزیون-tcl-در-آمل'
                                   ? 'تعمیر تلویزیون TCL در آمل؛ عیب‌یابی بک‌لایت، برد، تصویر و تلویزیون هوشمند'
-                                  : slug === 'نمایندگی-تی-سی-ال-در-چمستان'
+                                  : slug === 'نمایندگی-تلویزیون-tcl-در-چمستان'
                                     ? 'تعمیر تلویزیون TCL در چمستان؛ بررسی مشکلات تصویر، صدا، بک‌لایت و برد'
-                                    : slug === 'نمایندگی-تی-سی-ال-در-نور'
+                                    : slug === 'نمایندگی-تلویزیون-tcl-در-نور'
                                       ? 'تعمیر تلویزیون TCL در نور؛ بررسی خرابی‌های رایج و هماهنگی خدمات'
                                       : isMedicine
                                         ? `راهنمای بررسی شرایط و مقررات مرتبط با ${title}`
@@ -461,8 +472,21 @@ const medicinePages = [
 
 const availableSlugs = new Set(urls.map((item) => item.slug));
 
-// فقط لینک‌های داخلی معتبر و موجود در urls.json پذیرفته می‌شوند
+// فقط لینک‌های داخلی معتبر و موجود در urls.json پذیرفته می‌شوند.
+// پشتیبانی از related به‌صورت رشته اسلاگ یا شیء دارای href
 function getValidInternalLink(item) {
+  if (typeof item === 'string') {
+    const linkedPage = urls.find((urlItem) => urlItem.slug === item);
+
+    if (!linkedPage || item === slug) return null;
+
+    return {
+      title: linkedPage.title,
+      href: `/${item}/`,
+      description: ''
+    };
+  }
+
   if (!item?.href || !item?.title) return null;
 
   try {
@@ -609,6 +633,14 @@ const breadcrumbStructuredData = {
             {intro}
           </p>
 
+          {isTclRepair && (
+            <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <p class="text-justify text-sm leading-8 text-amber-900">
+                توجه داشته باشید که این صفحه برای معرفی و بررسی خدمات تعمیر تلویزیون TCL تهیه شده است و به معنی نمایندگی رسمی یا مرکز خدمات مجاز شرکت TCL نیست. پیش از ثبت درخواست، نوع خرابی، مدل دستگاه، محدوده ارائه خدمات و هزینه احتمالی را هماهنگ کنید.
+              </p>
+            </div>
+          )}
+
           {medicineIntentText && (
             <p class="mt-5 text-justify leading-9 text-slate-700">
               {medicineIntentText}
@@ -629,11 +661,13 @@ const breadcrumbStructuredData = {
 
           {customContent ? (
             <>
-              {customContent.sections.map((section) => (
+              {normalizedSections.map((section) => (
                 <section class="mt-9">
-                  <h2 class="mb-4 text-xl font-bold text-slate-900">
-                    {section.heading}
-                  </h2>
+                  {section.heading && (
+                    <h2 class="mb-4 text-xl font-bold text-slate-900">
+                      {section.heading}
+                    </h2>
+                  )}
 
                   {section.paragraphs.map((paragraph) => (
                     <p class="mb-4 text-justify leading-9 text-slate-700">
@@ -641,7 +675,7 @@ const breadcrumbStructuredData = {
                     </p>
                   ))}
 
-                  {section.bullets && (
+                  {section.bullets.length > 0 && (
                     <ul class="my-5 list-disc space-y-3 pr-6 text-sm leading-8 text-slate-700">
                       {section.bullets.map((bullet) => (
                         <li>{bullet}</li>
