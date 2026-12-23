@@ -1,5 +1,4 @@
 ---
-
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -22,10 +21,10 @@ import { rareMedicineContent } from '../data/rare-medicine-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
-return urls.map((page) => ({
-params: { slug: page.slug },
-props: { page }
-}));
+  return urls.map((page) => ({
+    params: { slug: page.slug },
+    props: { page }
+  }));
 }
 
 const { page } = Astro.props;
@@ -34,20 +33,20 @@ const title = page.title;
 const slug = page.slug;
 
 const customContent =
-pageContent[slug] ??
-tourContent[slug] ??
-transportContent[slug] ??
-trainContent[slug] ??
-mashhadContent[slug] ??
-istanbulContent[slug] ??
-medicineContent[slug] ??
-orderMedicineContent[slug] ??
-istanbulPharmacyContent[slug] ??
-istanbulMedicineBuyContent[slug] ??
-foreignMedicineContent[slug] ??
-foreignMedicineBrandContent[slug] ??
-chemotherapyMedicineContent[slug] ??
-rareMedicineContent[slug];
+  pageContent[slug] ??
+  tourContent[slug] ??
+  transportContent[slug] ??
+  trainContent[slug] ??
+  mashhadContent[slug] ??
+  istanbulContent[slug] ??
+  medicineContent[slug] ??
+  orderMedicineContent[slug] ??
+  istanbulPharmacyContent[slug] ??
+  istanbulMedicineBuyContent[slug] ??
+  foreignMedicineContent[slug] ??
+  foreignMedicineBrandContent[slug] ??
+  chemotherapyMedicineContent[slug] ??
+  rareMedicineContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -55,10 +54,10 @@ const isRoadside = /امداد خودرو/.test(title);
 const isRepair = /تعمیر|تعمیرات|نمایندگی|لوازم خانگی|یخچال|لباسشویی|تلویزیون|کولر|پکیج|آبگرمکن|هود|ماکروویو|کامپیوتر|دوربین/.test(title);
 
 const serviceType = isTourism
-? 'tourism'
-: isMedicine
-? 'medicine'
-: 'general';
+  ? 'tourism'
+  : isMedicine
+    ? 'medicine'
+    : 'general';
 
 let category = 'خدمات تخصصی';
 
@@ -67,398 +66,582 @@ else if (isMedicine) category = 'دارو و خدمات مرتبط';
 else if (isRoadside) category = 'امداد خودرو';
 else if (isRepair) category = 'تعمیرات و خدمات فنی';
 
-let description = "اطلاعات و راهنمای ${title}. آشنایی با نکات مهم، شرایط دریافت خدمات و راه‌های ارتباط با سرویس ۳۶۵.";
+let description = `اطلاعات و راهنمای ${title}. آشنایی با نکات مهم، شرایط دریافت خدمات و راه‌های ارتباط با سرویس ۳۶۵.`;
 
 if (slug === 'گردشگری-پزشکی-ارومیه') {
-description = 'راهنمای گردشگری پزشکی در ارومیه؛ بررسی مراحل سفر درمانی، اقامت، حمل‌ونقل و نکات مهم انتخاب مرکز درمانی.';
+  description = 'راهنمای گردشگری پزشکی در ارومیه؛ بررسی مراحل سفر درمانی، اقامت، حمل‌ونقل و نکات مهم انتخاب مرکز درمانی.';
 } else if (slug === 'تور-وان-از-ارومیه') {
-description = 'راهنمای تور وان از ارومیه؛ بررسی مسیر زمینی، مدارک سفر، روش‌های حمل‌ونقل، هزینه‌ها و اقامت در وان ترکیه.';
+  description = 'راهنمای تور وان از ارومیه؛ بررسی مسیر زمینی، مدارک سفر، روش‌های حمل‌ونقل، هزینه‌ها و اقامت در وان ترکیه.';
 } else if (slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق') {
-description = 'راهنمای سفر زمینی از ارومیه به اربیل عراق؛ بررسی بلیط اتوبوس، مسیرهای احتمالی، مدارک سفر و نکات عبور مرزی.';
+  description = 'راهنمای سفر زمینی از ارومیه به اربیل عراق؛ بررسی بلیط اتوبوس، مسیرهای احتمالی، مدارک سفر و نکات عبور مرزی.';
 } else if (slug === 'بلیط-قطار-ارومیه-به-مشهد') {
-description = 'راهنمای بلیط قطار ارومیه به مشهد؛ بررسی مسیرهای ریلی، ایستگاه‌ها، روش خرید بلیط و نکات برنامه‌ریزی سفر.';
+  description = 'راهنمای بلیط قطار ارومیه به مشهد؛ بررسی مسیرهای ریلی، ایستگاه‌ها، روش خرید بلیط و نکات برنامه‌ریزی سفر.';
 } else if (slug === 'تور-مشهد-از-ارومیه-با-قطار') {
-description = 'راهنمای تور مشهد از ارومیه با قطار؛ بررسی بلیط رفت‌وبرگشت، اقامت، هزینه سفر و برنامه زیارت و گردش.';
+  description = 'راهنمای تور مشهد از ارومیه با قطار؛ بررسی بلیط رفت‌وبرگشت، اقامت، هزینه سفر و برنامه زیارت و گردش.';
 } else if (slug === 'تورهای-تفریحی-استانبول') {
-description = 'راهنمای تورهای تفریحی استانبول؛ آشنایی با جاذبه‌های تاریخی، گشت بسفر، مراکز خرید، هزینه‌ها و نکات برنامه‌ریزی سفر.';
+  description = 'راهنمای تورهای تفریحی استانبول؛ آشنایی با جاذبه‌های تاریخی، گشت بسفر، مراکز خرید، هزینه‌ها و نکات برنامه‌ریزی سفر.';
 } else if (slug === 'خرید-دارو-از-ترکیه') {
-description = 'راهنمای خرید دارو از ترکیه؛ آشنایی با نام ژنریک و تجاری داروهای خارجی، بررسی اصالت و مقررات قانونی تهیه و انتقال دارو.';
+  description = 'راهنمای خرید دارو از ترکیه؛ آشنایی با نام ژنریک و تجاری داروهای خارجی، بررسی اصالت و مقررات قانونی تهیه و انتقال دارو.';
 } else if (slug === 'سفارش-دارو-از-ترکیه') {
-description = 'راهنمای سفارش دارو از ترکیه؛ بررسی نام ژنریک و تجاری، دوز، نسخه پزشکی، اصالت دارو و شرایط قانونی تهیه و انتقال دارو.';
+  description = 'راهنمای سفارش دارو از ترکیه؛ بررسی نام ژنریک و تجاری، دوز، نسخه پزشکی، اصالت دارو و شرایط قانونی تهیه و انتقال دارو.';
 } else if (slug === 'داروخانه-استانبول') {
-description = 'راهنمای پیدا کردن داروخانه در استانبول؛ آشنایی با داروخانه‌های کشیک، استعلام موجودی، نسخه پزشکی و اصطلاحات کاربردی ترکی.';
+  description = 'راهنمای پیدا کردن داروخانه در استانبول؛ آشنایی با داروخانه‌های کشیک، استعلام موجودی، نسخه پزشکی و اصطلاحات کاربردی ترکی.';
 } else if (slug === 'خرید-دارو-در-استانبول') {
-description = 'راهنمای خرید دارو در استانبول برای مسافران؛ بررسی نسخه پزشکی، نام ژنریک و تجاری، دوز دارو، شرایط فروش و مقررات انتقال دارو به ایران.';
+  description = 'راهنمای خرید دارو در استانبول برای مسافران؛ بررسی نسخه پزشکی، نام ژنریک و تجاری، دوز دارو، شرایط فروش و مقررات انتقال دارو به ایران.';
 } else if (slug === 'خرید-دارو-از-خارج') {
-description = 'راهنمای خرید دارو از خارج؛ بررسی داروهای خارجی، نسخه پزشکی، اصالت، شرایط نگهداری و قوانین واردات و انتقال دارو.';
+  description = 'راهنمای خرید دارو از خارج؛ بررسی داروهای خارجی، نسخه پزشکی، اصالت، شرایط نگهداری و قوانین واردات و انتقال دارو.';
 } else if (slug === 'خرید-داروی-خارجی') {
-description = 'راهنمای شناخت و خرید داروی خارجی؛ بررسی نام ژنریک و تجاری، شرکت سازنده، کشور تولیدکننده، دوز، اصالت و تفاوت برندهای دارویی.';
+  description = 'راهنمای شناخت و خرید داروی خارجی؛ بررسی نام ژنریک و تجاری، شرکت سازنده، کشور تولیدکننده، دوز، اصالت و تفاوت برندهای دارویی.';
 } else if (slug === 'خرید-داروی-شیمی-درمانی-خارجی') {
-description = 'راهنمای داروهای شیمی‌درمانی و ضدسرطان خارجی؛ بررسی نام ژنریک و تجاری، نسخه متخصص انکولوژی، اصالت، شرایط نگهداری و مقررات تهیه و انتقال.';
+  description = 'راهنمای داروهای شیمی‌درمانی و ضدسرطان خارجی؛ بررسی نام ژنریک و تجاری، نسخه متخصص انکولوژی، اصالت، شرایط نگهداری و مقررات تهیه و انتقال.';
 } else if (slug === 'خرید-داروهای-کمیاب') {
-description = 'راهنمای بررسی داروهای کمیاب خارجی و خاص؛ معرفی نام‌های ژنریک و تجاری، نسخه پزشکی، اصالت، شرایط نگهداری و ضوابط قانونی تهیه و انتقال دارو.';
+  description = 'راهنمای بررسی داروهای کمیاب خارجی و خاص؛ معرفی نام‌های ژنریک و تجاری، نسخه پزشکی، اصالت، شرایط نگهداری و ضوابط قانونی تهیه و انتقال دارو.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 
-let intro = "در این صفحه اطلاعات مرتبط با «${title}» و نکات مهم پیش از دریافت خدمات ارائه می‌شود.";
+let intro = `در این صفحه اطلاعات مرتبط با «${title}» و نکات مهم پیش از دریافت خدمات ارائه می‌شود.`;
 
 if (customContent) {
-intro = customContent.intro;
+  intro = customContent.intro;
 } else if (isMedicine) {
-intro = "این صفحه به موضوع «${title}» اختصاص دارد. تهیه و جابه‌جایی دارو تابع قوانین کشور مبدأ و مقصد، ضوابط گمرکی و مقررات دارویی است. پیش از هرگونه اقدام، نسخه معتبر، مجوزهای لازم و امکان قانونی تأمین دارو باید بررسی شود.";
+  intro = `این صفحه به موضوع «${title}» اختصاص دارد. تهیه و جابه‌جایی دارو تابع قوانین کشور مبدأ و مقصد، ضوابط گمرکی و مقررات دارویی است. پیش از هرگونه اقدام، نسخه معتبر، مجوزهای لازم و امکان قانونی تأمین دارو باید بررسی شود.`;
 } else if (isTourism) {
-intro = "در این صفحه اطلاعات مرتبط با «${title}» را بررسی می‌کنیم. شرایط سفر، مسیر، مدارک موردنیاز، زمان‌بندی و هزینه‌ها ممکن است تغییر کنند؛ بنابراین پیش از رزرو یا حرکت، جزئیات را استعلام کنید.";
+  intro = `در این صفحه اطلاعات مرتبط با «${title}» را بررسی می‌کنیم. شرایط سفر، مسیر، مدارک موردنیاز، زمان‌بندی و هزینه‌ها ممکن است تغییر کنند؛ بنابراین پیش از رزرو یا حرکت، جزئیات را استعلام کنید.`;
 } else if (isRoadside) {
-intro = "این صفحه به موضوع «${title}» اختصاص دارد. پیش از درخواست امداد خودرو، محدوده پوشش، نوع خودرو، نوع خرابی و هزینه خدمات را با ارائه‌دهنده هماهنگ کنید.";
+  intro = `این صفحه به موضوع «${title}» اختصاص دارد. پیش از درخواست امداد خودرو، محدوده پوشش، نوع خودرو، نوع خرابی و هزینه خدمات را با ارائه‌دهنده هماهنگ کنید.`;
 } else if (isRepair) {
-intro = "این صفحه راهنمای موضوع «${title}» است. پیش از انتخاب تعمیرکار یا مرکز خدمات، نوع دستگاه، مدل، شرح خرابی، محدوده ارائه خدمات و هزینه احتمالی را بررسی کنید.";
+  intro = `این صفحه راهنمای موضوع «${title}» است. پیش از انتخاب تعمیرکار یا مرکز خدمات، نوع دستگاه، مدل، شرح خرابی، محدوده ارائه خدمات و هزینه احتمالی را بررسی کنید.`;
 }
 
 const phone = isTourism
-? SITE.contacts.tourism.phone
-: isMedicine
-? null
-: SITE.contacts.general.phone;
+  ? SITE.contacts.tourism.phone
+  : isMedicine
+    ? null
+    : SITE.contacts.general.phone;
 
-const phoneUrl = phone ? "tel:${phone}" : null;
+const phoneUrl = phone ? `tel:${phone}` : null;
 
 const whatsappUrl = isTourism
-? SITE.contacts.tourism.whatsappUrl
-: isMedicine
-? SITE.contacts.medicine.whatsappUrl
-: null;
+  ? SITE.contacts.tourism.whatsappUrl
+  : isMedicine
+    ? SITE.contacts.medicine.whatsappUrl
+    : null;
 
 const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
-? 'راهنمای برنامه‌ریزی سفر درمانی و خدمات گردشگری در ارومیه'
-: slug === 'تور-وان-از-ارومیه'
-? 'راهنمای سفر زمینی از ارومیه به وان ترکیه'
-: slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق'
-? 'راهنمای برنامه‌ریزی سفر زمینی از ارومیه به اربیل عراق'
-: slug === 'بلیط-قطار-ارومیه-به-مشهد'
-? 'راهنمای مسیر ریلی و تهیه بلیط سفر از ارومیه به مشهد'
-: slug === 'تور-مشهد-از-ارومیه-با-قطار'
-? 'راهنمای برنامه‌ریزی سفر زیارتی و گردشگری از ارومیه به مشهد با قطار'
-: slug === 'تورهای-تفریحی-استانبول'
-? 'راهنمای انتخاب تور تفریحی، گشت شهری و برنامه‌های گردشگری استانبول'
-: slug === 'خرید-دارو-از-ترکیه'
-? 'راهنمای بررسی داروهای خارجی، نام ژنریک، اصالت و مقررات تهیه دارو در ترکیه'
-: slug === 'سفارش-دارو-از-ترکیه'
-? 'راهنمای ثبت درخواست، بررسی نسخه و شرایط قانونی سفارش دارو از ترکیه'
-: slug === 'داروخانه-استانبول'
-? 'راهنمای یافتن داروخانه معتبر، داروخانه کشیک و استعلام دارو در استانبول'
-: slug === 'خرید-دارو-در-استانبول'
-? 'راهنمای عملی خرید دارو از داروخانه‌های استانبول برای مسافران ایرانی'
-: slug === 'خرید-دارو-از-خارج'
-? 'راهنمای بررسی داروهای خارجی، اصالت، نسخه پزشکی و مقررات قانونی تهیه و انتقال'
-: slug === 'خرید-داروی-خارجی'
-? 'راهنمای شناخت داروهای خارجی، نام ژنریک و تجاری، شرکت سازنده و بررسی اصالت دارو'
-: slug === 'خرید-داروی-شیمی-درمانی-خارجی'
-? 'راهنمای شناسایی داروهای شیمی‌درمانی و ضدسرطان، اصالت، نسخه و شرایط نگهداری'
-: slug === 'خرید-داروهای-کمیاب'
-? 'راهنمای بررسی داروهای کمیاب خارجی، داروهای خاص، نسخه پزشکی و شرایط قانونی تهیه'
-: "راهنمای اطلاعات و ارتباط برای موضوع ${title}";
+  ? 'راهنمای برنامه‌ریزی سفر درمانی و خدمات گردشگری در ارومیه'
+  : slug === 'تور-وان-از-ارومیه'
+    ? 'راهنمای سفر زمینی از ارومیه به وان ترکیه'
+    : slug === 'بلیط-اتوبوس-ارومیه-به-اربیل-عراق'
+      ? 'راهنمای برنامه‌ریزی سفر زمینی از ارومیه به اربیل عراق'
+      : slug === 'بلیط-قطار-ارومیه-به-مشهد'
+        ? 'راهنمای مسیر ریلی و تهیه بلیط سفر از ارومیه به مشهد'
+        : slug === 'تور-مشهد-از-ارومیه-با-قطار'
+          ? 'راهنمای برنامه‌ریزی سفر زیارتی و گردشگری از ارومیه به مشهد با قطار'
+          : slug === 'تورهای-تفریحی-استانبول'
+            ? 'راهنمای انتخاب تور تفریحی، گشت شهری و برنامه‌های گردشگری استانبول'
+            : slug === 'خرید-دارو-از-ترکیه'
+              ? 'راهنمای بررسی داروهای خارجی، نام ژنریک، اصالت و مقررات تهیه دارو در ترکیه'
+              : slug === 'سفارش-دارو-از-ترکیه'
+                ? 'راهنمای ثبت درخواست، بررسی نسخه و شرایط قانونی سفارش دارو از ترکیه'
+                : slug === 'داروخانه-استانبول'
+                  ? 'راهنمای یافتن داروخانه معتبر، داروخانه کشیک و استعلام دارو در استانبول'
+                  : slug === 'خرید-دارو-در-استانبول'
+                    ? 'راهنمای عملی خرید دارو از داروخانه‌های استانبول برای مسافران ایرانی'
+                    : slug === 'خرید-دارو-از-خارج'
+                      ? 'راهنمای بررسی داروهای خارجی، اصالت، نسخه پزشکی و مقررات قانونی تهیه و انتقال'
+                      : slug === 'خرید-داروی-خارجی'
+                        ? 'راهنمای شناخت داروهای خارجی، نام ژنریک و تجاری، شرکت سازنده و بررسی اصالت دارو'
+                        : slug === 'خرید-داروی-شیمی-درمانی-خارجی'
+                          ? 'راهنمای شناسایی داروهای شیمی‌درمانی و ضدسرطان، اصالت، نسخه و شرایط نگهداری'
+                          : slug === 'خرید-داروهای-کمیاب'
+                            ? 'راهنمای بررسی داروهای کمیاب خارجی، داروهای خاص، نسخه پزشکی و شرایط قانونی تهیه'
+                            : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 
 const medicinePages = [
-{
-slug: 'خرید-دارو-از-ترکیه',
-title: 'خرید دارو از ترکیه',
-description: 'راهنمای بررسی دارو و مقررات تهیه از ترکیه'
-},
-{
-slug: 'سفارش-دارو-از-ترکیه',
-title: 'سفارش دارو از ترکیه',
-description: 'مراحل بررسی درخواست و مدارک دارویی'
-},
-{
-slug: 'داروخانه-استانبول',
-title: 'داروخانه استانبول',
-description: 'اطلاعات داروخانه‌ها و خدمات دارویی استانبول'
-},
-{
-slug: 'خرید-دارو-در-استانبول',
-title: 'خرید دارو در استانبول',
-description: 'راهنمای تهیه دارو برای مسافران در استانبول'
-},
-{
-slug: 'خرید-دارو-از-خارج',
-title: 'خرید دارو از خارج',
-description: 'قوانین و نکات تهیه دارو از کشورهای دیگر'
-},
-{
-slug: 'خرید-داروی-خارجی',
-title: 'خرید داروی خارجی',
-description: 'شناخت برند، نام ژنریک و اصالت دارو'
-},
-{
-slug: 'خرید-داروی-شیمی-درمانی-خارجی',
-title: 'خرید داروی شیمی‌درمانی خارجی',
-description: 'اطلاعات داروهای ضدسرطان و شرایط نگهداری'
-},
-{
-slug: 'خرید-داروهای-کمیاب',
-title: 'خرید داروهای کمیاب',
-description: 'راهنمای داروهای خاص و کمیاب'
-}
+  {
+    slug: 'خرید-دارو-از-ترکیه',
+    title: 'خرید دارو از ترکیه',
+    description: 'راهنمای بررسی دارو و مقررات تهیه از ترکیه'
+  },
+  {
+    slug: 'سفارش-دارو-از-ترکیه',
+    title: 'سفارش دارو از ترکیه',
+    description: 'مراحل بررسی درخواست و مدارک دارویی'
+  },
+  {
+    slug: 'داروخانه-استانبول',
+    title: 'داروخانه استانبول',
+    description: 'اطلاعات داروخانه‌ها و خدمات دارویی استانبول'
+  },
+  {
+    slug: 'خرید-دارو-در-استانبول',
+    title: 'خرید دارو در استانبول',
+    description: 'راهنمای تهیه دارو برای مسافران در استانبول'
+  },
+  {
+    slug: 'خرید-دارو-از-خارج',
+    title: 'خرید دارو از خارج',
+    description: 'قوانین و نکات تهیه دارو از کشورهای دیگر'
+  },
+  {
+    slug: 'خرید-داروی-خارجی',
+    title: 'خرید داروی خارجی',
+    description: 'شناخت برند، نام ژنریک و اصالت دارو'
+  },
+  {
+    slug: 'خرید-داروی-شیمی-درمانی-خارجی',
+    title: 'خرید داروی شیمی‌درمانی خارجی',
+    description: 'اطلاعات داروهای ضدسرطان و شرایط نگهداری'
+  },
+  {
+    slug: 'خرید-داروهای-کمیاب',
+    title: 'خرید داروهای کمیاب',
+    description: 'راهنمای داروهای خاص و کمیاب'
+  }
 ];
 
 const availableSlugs = new Set(urls.map((item) => item.slug));
 
 const automaticMedicineLinks = medicinePages
-.filter((item) => item.slug !== slug && availableSlugs.has(item.slug))
-.map((item) => ({
-title: item.title,
-href: "/${item.slug}/",
-description: item.description
-}));
+  .filter((item) => item.slug !== slug && availableSlugs.has(item.slug))
+  .map((item) => ({
+    title: item.title,
+    href: `/${item.slug}/`,
+    description: item.description
+  }));
 
 const customRelatedLinks = customContent?.related ?? [];
 
 const relatedLinks = isMedicine
-? [
-...customRelatedLinks.map((item) => ({
-title: item.title,
-href: item.href,
-description: ''
-})),
-...automaticMedicineLinks
-].filter((item, index, array) =>
-item.href &&
-array.findIndex((other) => other.href === item.href) === index &&
-item.href !== "/${slug}/" &&
-item.href !== "/${slug}"
-)
-: customRelatedLinks;
-
+  ? [
+      ...customRelatedLinks.map((item) => ({
+        title: item.title,
+        href: item.href,
+        description: ''
+      })),
+      ...automaticMedicineLinks
+    ].filter((item, index, array) =>
+      item.href &&
+      item.href !== `/${slug}/` &&
+      item.href !== `/${slug}` &&
+      array.findIndex((other) => other.href.replace(/\/$/, '') === item.href.replace(/\/$/, '')) === index
+    )
+  : customRelatedLinks;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
-  <Header />  <main class="min-h-screen bg-slate-50">
+  <Header />
+
+  <main class="min-h-screen bg-slate-50">
     <section class="bg-gradient-to-l from-blue-950 to-blue-800 py-14 text-white">
       <div class="container-site">
         <div class="mb-5 text-sm text-blue-200">
           <a href="/" class="hover:text-white">صفحه اصلی</a>
           <span class="mx-2">/</span>
           <span>{category}</span>
-        </div>    <div class="max-w-3xl">
-      <span class="mb-4 inline-block rounded-full bg-white/10 px-4 py-2 text-sm">
-        {category}
-      </span>
+        </div>
 
-      <h1 class="text-2xl font-extrabold leading-relaxed md:text-4xl">
-        {title}
-      </h1>
+        <div class="max-w-3xl">
+          <span class="mb-4 inline-block rounded-full bg-white/10 px-4 py-2 text-sm">
+            {category}
+          </span>
 
-      <p class="mt-5 max-w-2xl text-sm leading-8 text-blue-100">
-        {heroDescription}
-      </p>
-    </div>
-  </div>
-</section>
+          <h1 class="text-2xl font-extrabold leading-relaxed md:text-4xl">
+            {title}
+          </h1>
 
-<section class="container-site py-12">
-  <div class="grid gap-8 lg:grid-cols-3">
-    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2 md:p-9">
-      <h2 class="mb-5 text-xl font-bold text-slate-900">
-        {customContent ? 'راهنمای جامع ' + title : `درباره ${title}`}
-      </h2>
+          <p class="mt-5 max-w-2xl text-sm leading-8 text-blue-100">
+            {heroDescription}
+          </p>
+        </div>
+      </div>
+    </section>
 
-      <p class="text-justify leading-9 text-slate-700">
-        {intro}
-      </p>
+    <section class="container-site py-12">
+      <div class="grid gap-8 lg:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2 md:p-9">
+          <h2 class="mb-5 text-xl font-bold text-slate-900">
+            {customContent ? 'راهنمای جامع ' + title : `درباره ${title}`}
+          </h2>
 
-      {customContent ? (
-        <>
-          {customContent.sections.map((section) => (
-            <section class="mt-9">
+          <p class="text-justify leading-9 text-slate-700">
+            {intro}
+          </p>
+
+          {customContent ? (
+            <>
+              {customContent.sections.map((section) => (
+                <section class="mt-9">
+                  <h2 class="mb-4 text-xl font-bold text-slate-900">
+                    {section.heading}
+                  </h2>
+
+                  {section.paragraphs.map((paragraph) => (
+                    <p class="mb-4 text-justify leading-9 text-slate-700">
+                      {paragraph}
+                    </p>
+                  ))}
+
+                  {section.bullets && (
+                    <ul class="my-5 list-disc space-y-3 pr-6 text-sm leading-8 text-slate-700">
+                      {section.bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+
+              {customContent.faqs?.length > 0 && (
+                <section class="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+                  <h2 class="mb-5 text-xl font-bold text-blue-950">
+                    پرسش‌های متداول
+                  </h2>
+
+                  <div class="space-y-5">
+                    {customContent.faqs.map((faq) => (
+                      <div class="border-b border-blue-100 pb-4 last:border-0">
+                        <h3 class="mb-2 font-bold text-slate-900">
+                          {faq.question}
+                        </h3>
+
+                        <p class="text-sm leading-8 text-slate-700">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
+          ) : (
+            <>
+              <div class="my-8 rounded-xl border border-blue-100 bg-blue-50 p-5">
+                <h2 class="mb-3 font-bold text-blue-950">
+                  پیش از دریافت خدمات به چه نکاتی توجه کنیم؟
+                </h2>
+
+                <ul class="list-disc space-y-3 pr-5 text-sm leading-7 text-slate-700">
+                  <li>شرایط و جزئیات خدمت موردنظر را دقیق بررسی کنید.</li>
+                  <li>هزینه، زمان انجام کار و محدوده ارائه خدمات را پیش از توافق بپرسید.</li>
+                  <li>مدارک، مجوزها و شرایط قانونی مرتبط را بررسی کنید.</li>
+                  <li>پیش از پرداخت وجه، هویت و اعتبار ارائه‌دهنده خدمت را احراز کنید.</li>
+                </ul>
+              </div>
+
               <h2 class="mb-4 text-xl font-bold text-slate-900">
-                {section.heading}
+                دریافت اطلاعات بیشتر
               </h2>
 
-              {section.paragraphs.map((paragraph) => (
-                <p class="mb-4 text-justify leading-9 text-slate-700">
-                  {paragraph}
+              <p class="text-justify leading-8 text-slate-600">
+                برای کسب اطلاعات بیشتر درباره این موضوع می‌توانید از راه ارتباطی درج‌شده در این صفحه استفاده کنید. پیش از ثبت سفارش، شرایط و امکان ارائه خدمت را استعلام کنید.
+              </p>
+
+              {isMedicine && (
+                <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
+                  توجه: این صفحه جایگزین نظر پزشک یا داروساز نیست. فروش، واردات و انتقال دارو باید مطابق مقررات رسمی و با مجوزهای لازم انجام شود. تأمین دارو بدون بررسی قانونی و پزشکی تضمین نمی‌شود.
                 </p>
-              ))}
-
-              {section.bullets && (
-                <ul class="my-5 list-disc space-y-3 pr-6 text-sm leading-8 text-slate-700">
-                  {section.bullets.map((bullet) => (
-                    <li>{bullet}</li>
-                  ))}
-                </ul>
               )}
-            </section>
-          ))}
 
-          <section class="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6">
-            <h2 class="mb-5 text-xl font-bold text-blue-950">
-              پرسش‌های متداول
-            </h2>
-
-            <div class="space-y-5">
-              {customContent.faqs.map((faq) => (
-                <div class="border-b border-blue-100 pb-4 last:border-0">
-                  <h3 class="mb-2 font-bold text-slate-900">
-                    {faq.question}
-                  </h3>
-
-                  <p class="text-sm leading-8 text-slate-700">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        </>
-      ) : (
-        <>
-          <div class="my-8 rounded-xl border border-blue-100 bg-blue-50 p-5">
-            <h2 class="mb-3 font-bold text-blue-950">
-              پیش از دریافت خدمات به چه نکاتی توجه کنیم؟
-            </h2>
-
-            <ul class="list-disc space-y-3 pr-5 text-sm leading-7 text-slate-700">
-              <li>شرایط و جزئیات خدمت موردنظر را دقیق بررسی کنید.</li>
-              <li>هزینه، زمان انجام کار و محدوده ارائه خدمات را پیش از توافق بپرسید.</li>
-              <li>مدارک، مجوزها و شرایط قانونی مرتبط را بررسی کنید.</li>
-              <li>پیش از پرداخت وجه، هویت و اعتبار ارائه‌دهنده خدمت را احراز کنید.</li>
-            </ul>
-          </div>
-
-          <h2 class="mb-4 text-xl font-bold text-slate-900">
-            دریافت اطلاعات بیشتر
-          </h2>
-
-          <p class="text-justify leading-8 text-slate-600">
-            برای کسب اطلاعات بیشتر درباره این موضوع می‌توانید از راه ارتباطی درج‌شده در این صفحه استفاده کنید. پیش از ثبت سفارش، شرایط و امکان ارائه خدمت را استعلام کنید.
-          </p>
+              {isRoadside && (
+                <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
+                  نام اشخاص یا مراکز در عنوان صفحه به معنی تأیید نمایندگی، مالکیت یا پوشش قطعی خدمات نیست. اطلاعات ارائه‌دهنده و محدوده فعالیت را پیش از درخواست بررسی کنید.
+                </p>
+              )}
+            </>
+          )}
 
           {isMedicine && (
-            <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
-              توجه: این صفحه جایگزین نظر پزشک یا داروساز نیست. فروش، واردات و انتقال دارو باید مطابق مقررات رسمی و با مجوزهای لازم انجام شود. تأمین دارو بدون بررسی قانونی و پزشکی تضمین نمی‌شود.
-            </p>
-          )}
-
-          {isRoadside && (
-            <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-8 text-amber-900">
-              نام اشخاص یا مراکز در عنوان صفحه به معنی تأیید نمایندگی، مالکیت یا پوشش قطعی خدمات نیست. اطلاعات ارائه‌دهنده و محدوده فعالیت را پیش از درخواست بررسی کنید.
-            </p>
-          )}
-        </>
-      )}
-
-      {isMedicine && relatedLinks.length > 0 && (
-        <section class="mt-10 border-t border-slate-200 pt-8">
-          <h2 class="mb-5 text-xl font-bold text-slate-900">
-            راهنماهای مرتبط درباره دارو
-          </h2>
-
-          <div class="grid gap-3 sm:grid-cols-2">
-            {relatedLinks.map((item) => (
-              <a
-                href={item.href}
-                class="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-blue-50"
-              >
-                <span class="block font-bold text-blue-800 group-hover:text-blue-950">
-                  {item.title}
+            <section id="medicine-request" class="mt-10 rounded-2xl border border-green-200 bg-green-50/60 p-5 md:p-7">
+              <div class="mb-5">
+                <span class="mb-3 inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
+                  ثبت درخواست اولیه
                 </span>
-                {item.description && (
-                  <span class="mt-2 block text-xs leading-6 text-slate-500">
-                    {item.description}
-                  </span>
-                )}
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
 
-      {!isMedicine && customContent?.related?.length > 0 && (
-        <section class="mt-10 border-t border-slate-200 pt-8">
-          <h2 class="mb-5 text-xl font-bold text-slate-900">
-            صفحات مرتبط
-          </h2>
+                <h2 class="text-xl font-extrabold text-slate-900">
+                  استعلام شرایط تهیه دارو
+                </h2>
 
-          <ul class="grid gap-3 sm:grid-cols-2">
-            {customContent.related.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="block rounded-xl border border-slate-200 p-4 text-sm font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
+                <p class="mt-3 text-sm leading-8 text-slate-600">
+                  مشخصات اولیه دارو را وارد کنید تا پیام درخواست شما در واتساپ آماده شود. ارسال فرم به معنی تأیید موجودی، امکان تأمین یا مجاز بودن انتقال دارو نیست.
+                </p>
+              </div>
+
+              <form id="medicine-request-form" class="space-y-4">
+                <div>
+                  <label for="medicine-name" class="mb-2 block text-sm font-bold text-slate-800">
+                    نام دارو یا نام تجاری
+                  </label>
+                  <input
+                    id="medicine-name"
+                    name="medicineName"
+                    type="text"
+                    required
+                    maxlength="150"
+                    placeholder="مثلاً نام روی جعبه دارو"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                  />
+                </div>
+
+                <div>
+                  <label for="generic-name" class="mb-2 block text-sm font-bold text-slate-800">
+                    نام ژنریک دارو، در صورت اطلاع
+                  </label>
+                  <input
+                    id="generic-name"
+                    name="genericName"
+                    type="text"
+                    maxlength="150"
+                    placeholder="نام ماده مؤثره، در صورت اطلاع"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                  />
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="medicine-dose" class="mb-2 block text-sm font-bold text-slate-800">
+                      دوز یا مقدار دارو
+                    </label>
+                    <input
+                      id="medicine-dose"
+                      name="dose"
+                      type="text"
+                      maxlength="100"
+                      placeholder="مثلاً ۱۰ میلی‌گرم"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="medicine-form" class="mb-2 block text-sm font-bold text-slate-800">
+                      شکل دارویی
+                    </label>
+                    <select
+                      id="medicine-form"
+                      name="medicineForm"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                    >
+                      <option value="">انتخاب کنید</option>
+                      <option value="قرص">قرص</option>
+                      <option value="کپسول">کپسول</option>
+                      <option value="آمپول یا ویال">آمپول یا ویال</option>
+                      <option value="شربت">شربت</option>
+                      <option value="پماد یا کرم">پماد یا کرم</option>
+                      <option value="قطره">قطره</option>
+                      <option value="سایر">سایر</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="medicine-country" class="mb-2 block text-sm font-bold text-slate-800">
+                    کشور موردنظر برای بررسی
+                  </label>
+                  <select
+                    id="medicine-country"
+                    name="country"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                  >
+                    <option value="ترکیه">ترکیه</option>
+                    <option value="آلمان">آلمان</option>
+                    <option value="کشور دیگر">کشور دیگر</option>
+                    <option value="مهم نیست">محدودیتی ندارم</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="medicine-quantity" class="mb-2 block text-sm font-bold text-slate-800">
+                    مقدار یا تعداد موردنیاز، در صورت اطلاع
+                  </label>
+                  <input
+                    id="medicine-quantity"
+                    name="quantity"
+                    type="text"
+                    maxlength="100"
+                    placeholder="مثلاً یک بسته"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                  />
+                </div>
+
+                <div>
+                  <label for="medicine-notes" class="mb-2 block text-sm font-bold text-slate-800">
+                    توضیحات تکمیلی، اختیاری
+                  </label>
+                  <textarea
+                    id="medicine-notes"
+                    name="notes"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="اطلاعات تکمیلی غیرپزشکی موردنیاز برای بررسی درخواست"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-4 font-bold text-white shadow-lg shadow-green-900/10 transition hover:bg-green-700"
                 >
-                  {item.title} ←
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </article>
+                  ارسال درخواست از طریق واتساپ
+                  <span aria-hidden="true">←</span>
+                </button>
 
-    <aside class="space-y-5">
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 class="mb-3 text-lg font-bold text-slate-900">
-          ارتباط با سرویس ۳۶۵
-        </h2>
+                <p class="text-xs leading-7 text-slate-500">
+                  برای حفظ حریم خصوصی، در این فرم اطلاعات هویتی، تصویر نسخه، مدارک پزشکی یا اطلاعات حساس وارد نکنید. در صورت نیاز به مدارک، نحوه ارسال امن آن‌ها جداگانه هماهنگ می‌شود.
+                </p>
+              </form>
+            </section>
+          )}
 
-        <p class="mb-5 text-sm leading-7 text-slate-600">
-          برای استعلام شرایط و دریافت اطلاعات بیشتر از راه ارتباطی مرتبط استفاده کنید.
-        </p>
+          {isMedicine && relatedLinks.length > 0 && (
+            <section class="mt-10 border-t border-slate-200 pt-8">
+              <h2 class="mb-5 text-xl font-bold text-slate-900">
+                راهنماهای مرتبط درباره دارو
+              </h2>
 
-        {phoneUrl && (
-          <a
-            href={phoneUrl}
-            class="mb-3 flex w-full items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white transition hover:bg-blue-800"
-          >
-            تماس تلفنی {phone}
-          </a>
-        )}
+              <div class="grid gap-3 sm:grid-cols-2">
+                {relatedLinks.map((item) => (
+                  <a
+                    href={item.href}
+                    class="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-blue-50"
+                  >
+                    <span class="block font-bold text-blue-800 group-hover:text-blue-950">
+                      {item.title}
+                    </span>
 
-        {whatsappUrl && (
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex w-full items-center justify-center rounded-xl bg-green-600 px-5 py-3 font-bold text-white transition hover:bg-green-700"
-          >
-            ارتباط از طریق واتساپ
-          </a>
-        )}
+                    {item.description && (
+                      <span class="mt-2 block text-xs leading-6 text-slate-500">
+                        {item.description}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
 
-        {serviceType === 'general' && (
-          <p class="mt-3 text-xs leading-6 text-slate-500">
-            شماره تماس سایر خدمات: {SITE.contacts.general.phone}
-          </p>
-        )}
+          {!isMedicine && customContent?.related?.length > 0 && (
+            <section class="mt-10 border-t border-slate-200 pt-8">
+              <h2 class="mb-5 text-xl font-bold text-slate-900">
+                صفحات مرتبط
+              </h2>
 
-        {isMedicine && (
-          <p class="mt-3 text-xs leading-6 text-slate-500">
-            ارتباط درباره دارو فقط از طریق واتساپ انجام می‌شود.
-          </p>
-        )}
+              <ul class="grid gap-3 sm:grid-cols-2">
+                {customContent.related.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="block rounded-xl border border-slate-200 p-4 text-sm font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50"
+                    >
+                      {item.title} ←
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </article>
+
+        <aside class="space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-3 text-lg font-bold text-slate-900">
+              ارتباط با سرویس ۳۶۵
+            </h2>
+
+            <p class="mb-5 text-sm leading-7 text-slate-600">
+              برای استعلام شرایط و دریافت اطلاعات بیشتر از راه ارتباطی مرتبط استفاده کنید.
+            </p>
+
+            {phoneUrl && (
+              <a
+                href={phoneUrl}
+                class="mb-3 flex w-full items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white transition hover:bg-blue-800"
+              >
+                تماس تلفنی {phone}
+              </a>
+            )}
+
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center rounded-xl bg-green-600 px-5 py-3 font-bold text-white transition hover:bg-green-700"
+              >
+                ارتباط از طریق واتساپ
+              </a>
+            )}
+
+            {serviceType === 'general' && (
+              <p class="mt-3 text-xs leading-6 text-slate-500">
+                شماره تماس سایر خدمات: {SITE.contacts.general.phone}
+              </p>
+            )}
+
+            {isMedicine && (
+              <p class="mt-3 text-xs leading-6 text-slate-500">
+                ارتباط درباره دارو فقط از طریق واتساپ انجام می‌شود.
+              </p>
+            )}
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-3 font-bold text-slate-900">
+              سرویس ۳۶۵
+            </h2>
+
+            <p class="text-sm leading-8 text-slate-600">
+              سرویس ۳۶۵ بستری برای معرفی و دسترسی به اطلاعات خدمات متنوع است. پیش از استفاده از هر خدمت، شرایط، اعتبار و جزئیات آن را بررسی کنید.
+            </p>
+
+            <a
+              href="/"
+              class="mt-4 inline-block font-bold text-blue-700 hover:text-blue-900"
+            >
+              بازگشت به صفحه اصلی ←
+            </a>
+          </div>
+        </aside>
       </div>
+    </section>
+  </main>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 class="mb-3 font-bold text-slate-900">
-          سرویس ۳۶۵
-        </h2>
-
-        <p class="text-sm leading-8 text-slate-600">
-          سرویس ۳۶۵ بستری برای معرفی و دسترسی به اطلاعات خدمات متنوع است. پیش از استفاده از هر خدمت، شرایط، اعتبار و جزئیات آن را بررسی کنید.
-        </p>
-
-        <a
-          href="/"
-          class="mt-4 inline-block font-bold text-blue-700 hover:text-blue-900"
-        >
-          بازگشت به صفحه اصلی ←
-        </a>
-      </div>
-    </aside>
-  </div>
-</section>
-
-  </main>  <Footer />
+  <Footer />
   <FloatingContacts serviceType={serviceType} />
 </BaseLayout>
+
+<script>
+  const medicineForm = document.querySelector('#medicine-request-form');
+
+  medicineForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!(medicineForm instanceof HTMLFormElement)) return;
+
+    const formData = new FormData(medicineForm);
+
+    const fields = [
+      ['نام صفحه درخواست', document.title],
+      ['نام دارو یا نام تجاری', formData.get('medicineName')],
+      ['نام ژنریک', formData.get('genericName')],
+      ['دوز یا مقدار', formData.get('dose')],
+      ['شکل دارویی', formData.get('medicineForm')],
+      ['کشور موردنظر', formData.get('country')],
+      ['مقدار موردنیاز', formData.get('quantity')],
+      ['توضیحات تکمیلی', formData.get('notes')]
+    ];
+
+    const message = [
+      'سلام، برای بررسی شرایط تهیه دارو درخواست دارم.',
+      '',
+      ...fields.map(([label, value]) => `${label}: ${String(value || 'ذکر نشده')}`),
+      '',
+      'لطفاً شرایط قانونی، مدارک موردنیاز و امکان بررسی درخواست را اعلام کنید.',
+      'می‌دانم که ثبت این درخواست به معنی تضمین موجودی یا تأمین دارو نیست.'
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/989032486073?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>
