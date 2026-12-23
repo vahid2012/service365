@@ -327,6 +327,50 @@ const medicineImage = isMedicine
     }
   : null;
 
+// تصویر اختصاصی صفحات غیر دارویی
+const generalImage = isTourism
+  ? {
+      src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85',
+      alt: `تصویر سفر و گردشگری مرتبط با ${title}`,
+      title,
+      subtitle: heroDescription,
+      caption: `راهنمای ${title}؛ پیش از سفر، مسیر، مدارک، هزینه و شرایط رزرو را بررسی کنید.`,
+      label: 'راهنمای گردشگری و سفر'
+    }
+  : isRoadside
+    ? {
+        src: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=85',
+        alt: `تصویر خدمات امداد خودرو و پشتیبانی جاده‌ای؛ ${title}`,
+        title,
+        subtitle: 'بررسی شرایط امداد، نوع خرابی و محدوده ارائه خدمات',
+        caption: `برای درخواست ${title}، نوع خودرو، محل خرابی و هزینه خدمات را پیش از اعزام هماهنگ کنید.`,
+        label: 'امداد خودرو'
+      }
+    : isRepair
+      ? {
+          src: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85',
+          alt: `تصویر خدمات تعمیرات و فنی مرتبط با ${title}`,
+          title,
+          subtitle: 'راهنمای بررسی خرابی، تعمیرکار و هزینه خدمات',
+          caption: `برای دریافت خدمات ${title}، مدل دستگاه، شرح خرابی و شرایط تعمیر را استعلام کنید.`,
+          label: 'خدمات تعمیرات'
+        }
+      : {
+          src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85',
+          alt: `تصویر خدمات و پشتیبانی سرویس ۳۶۵؛ ${title}`,
+          title,
+          subtitle: `راهنمای اطلاعات و دریافت خدمات ${title}`,
+          caption: `اطلاعات و راهنمای ${title} در سرویس ۳۶۵. پیش از دریافت خدمات، شرایط را بررسی کنید.`,
+          label: 'خدمات سرویس ۳۶۵'
+        };
+
+const pageImage = medicineImage
+  ? {
+      ...medicineImage,
+      label: 'راهنمای دارو و خدمات دارویی'
+    }
+  : generalImage;
+
 // صفحات دارویی واقعی سایت
 const medicinePages = [
   {
@@ -547,18 +591,17 @@ const breadcrumbStructuredData = {
             </p>
           )}
 
-          {medicineImage && (
-            <ContentImage
-              src={medicineImage.src}
-              alt={medicineImage.alt}
-              title={medicineImage.title}
-              subtitle={medicineImage.subtitle}
-              caption={medicineImage.caption}
-              phone="09032486073"
-              label="راهنمای دارو و خدمات دارویی"
-              priority={true}
-            />
-          )}
+          <ContentImage
+            src={pageImage.src}
+            alt={pageImage.alt}
+            title={pageImage.title}
+            subtitle={pageImage.subtitle}
+            caption={pageImage.caption}
+            phone={isMedicine ? '09032486073' : phone ?? ''}
+            whatsappUrl={whatsappUrl ?? ''}
+            label={pageImage.label}
+            priority={true}
+          />
 
           {customContent ? (
             <>
