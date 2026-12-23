@@ -1,3 +1,4 @@
+
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -22,6 +23,7 @@ import { foreignMedicineBrandContent } from '../data/foreign-medicine-brand-cont
 import { chemotherapyMedicineContent } from '../data/chemotherapy-medicine-content';
 import { rareMedicineContent } from '../data/rare-medicine-content';
 import { importMedicineContent } from '../data/import-medicine-content';
+import { tclContent } from '../data/tcl-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -51,7 +53,8 @@ const customContent =
   foreignMedicineBrandContent[slug] ??
   chemotherapyMedicineContent[slug] ??
   rareMedicineContent[slug] ??
-  importMedicineContent[slug];
+  importMedicineContent[slug] ??
+  tclContent[slug];
 
 // تشخیص نوع صفحه بر اساس موضوع واقعی و اسلاگ
 const isMedicalTourism = slug === 'گردشگری-پزشکی-ارومیه';
@@ -132,6 +135,15 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
 } else if (slug === 'خرید-داروهای-کمیاب') {
   description =
     'راهنمای بررسی داروهای کمیاب خارجی و خاص؛ معرفی نام‌های ژنریک و تجاری، نسخه پزشکی، اصالت، شرایط نگهداری و ضوابط قانونی تهیه و انتقال دارو.';
+} else if (slug === 'نمایندگی-تی-سی-ال-در-آمل') {
+  description =
+    'تعمیر تلویزیون TCL در آمل؛ بررسی خرابی بک‌لایت، برد پاور، مین‌برد، مشکلات تصویر و تلویزیون هوشمند و هماهنگی خدمات تعمیر.';
+} else if (slug === 'نمایندگی-تی-سی-ال-در-چمستان') {
+  description =
+    'تعمیر تلویزیون TCL در چمستان؛ عیب‌یابی روشن نشدن، قطع تصویر، خرابی بک‌لایت، برد و مشکلات تلویزیون هوشمند.';
+} else if (slug === 'نمایندگی-تی-سی-ال-در-نور') {
+  description =
+    'تعمیر تلویزیون TCL در نور مازندران؛ بررسی بک‌لایت، برد پاور، مین‌برد، خطوط تصویر و هماهنگی تعمیر در محل.';
 }
 
 // عنوان سئوی متمایز برای جلوگیری از هم‌پوشانی صفحات اصلی دارویی
@@ -143,6 +155,12 @@ if (slug === 'خرید-دارو-از-ترکیه') {
   seoTitle = 'سفارش دارو از ترکیه | ثبت درخواست و استعلام دارو';
 } else if (slug === 'واردات-دارو-از-ترکیه') {
   seoTitle = 'واردات دارو از ترکیه | مجوزها و الزامات تجاری';
+} else if (slug === 'نمایندگی-تی-سی-ال-در-آمل') {
+  seoTitle = 'تعمیر تلویزیون TCL در آمل | عیب‌یابی و خدمات تی سی ال';
+} else if (slug === 'نمایندگی-تی-سی-ال-در-چمستان') {
+  seoTitle = 'تعمیر تلویزیون TCL در چمستان | خدمات تی سی ال';
+} else if (slug === 'نمایندگی-تی-سی-ال-در-نور') {
+  seoTitle = 'تعمیر تلویزیون TCL در نور | عیب‌یابی تلویزیون تی سی ال';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -225,9 +243,15 @@ const heroDescription =
                               ? 'راهنمای شناسایی داروهای شیمی‌درمانی و ضدسرطان، اصالت، نسخه و شرایط نگهداری'
                               : slug === 'خرید-داروهای-کمیاب'
                                 ? 'راهنمای بررسی داروهای کمیاب خارجی، داروهای خاص، نسخه پزشکی و شرایط قانونی تهیه'
-                                : isMedicine
-                                  ? `راهنمای بررسی شرایط و مقررات مرتبط با ${title}`
-                                  : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+                                : slug === 'نمایندگی-تی-سی-ال-در-آمل'
+                                  ? 'تعمیر تلویزیون TCL در آمل؛ عیب‌یابی بک‌لایت، برد، تصویر و تلویزیون هوشمند'
+                                  : slug === 'نمایندگی-تی-سی-ال-در-چمستان'
+                                    ? 'تعمیر تلویزیون TCL در چمستان؛ بررسی مشکلات تصویر، صدا، بک‌لایت و برد'
+                                    : slug === 'نمایندگی-تی-سی-ال-در-نور'
+                                      ? 'تعمیر تلویزیون TCL در نور؛ بررسی خرابی‌های رایج و هماهنگی خدمات'
+                                      : isMedicine
+                                        ? `راهنمای بررسی شرایط و مقررات مرتبط با ${title}`
+                                        : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 
 // تصاویر اختصاصی صفحات دارویی
 const medicineImageData = {
