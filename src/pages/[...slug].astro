@@ -1,9 +1,10 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContacts from '../components/FloatingContacts.astro';
+import MedicineRequestForm from '../components/MedicineRequestForm.astro';
+
 import { SITE } from '../data/site';
 import { pageContent } from '../data/content';
 import { tourContent } from '../data/tour-content';
@@ -473,147 +474,11 @@ const faqStructuredData =
           )}
 
           {isMedicine && (
-            <section
-              id="medicine-request"
-              class="mt-10 rounded-2xl border border-green-200 bg-green-50/60 p-5 md:p-7"
-            >
-              <div class="mb-5">
-                <span class="mb-3 inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
-                  ثبت درخواست اولیه
-                </span>
-
-                <h2 class="text-xl font-extrabold text-slate-900">
-                  استعلام شرایط تهیه دارو
-                </h2>
-
-                <p class="mt-3 text-sm leading-8 text-slate-600">
-                  مشخصات اولیه دارو را وارد کنید تا پیام درخواست شما در واتساپ آماده شود. ارسال فرم به معنی تأیید موجودی، امکان تأمین یا مجاز بودن انتقال دارو نیست.
-                </p>
-              </div>
-
-              <form id="medicine-request-form" class="space-y-4">
-                <div>
-                  <label for="medicine-name" class="mb-2 block text-sm font-bold text-slate-800">
-                    نام دارو یا نام تجاری
-                  </label>
-                  <input
-                    id="medicine-name"
-                    name="medicineName"
-                    type="text"
-                    required
-                    maxlength="150"
-                    placeholder="مثلاً نام روی جعبه دارو"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                  />
-                </div>
-
-                <div>
-                  <label for="generic-name" class="mb-2 block text-sm font-bold text-slate-800">
-                    نام ژنریک دارو، در صورت اطلاع
-                  </label>
-                  <input
-                    id="generic-name"
-                    name="genericName"
-                    type="text"
-                    maxlength="150"
-                    placeholder="نام ماده مؤثره، در صورت اطلاع"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                  />
-                </div>
-
-                <div class="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label for="medicine-dose" class="mb-2 block text-sm font-bold text-slate-800">
-                      دوز یا مقدار دارو
-                    </label>
-                    <input
-                      id="medicine-dose"
-                      name="dose"
-                      type="text"
-                      maxlength="100"
-                      placeholder="مثلاً ۱۰ میلی‌گرم"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                    />
-                  </div>
-
-                  <div>
-                    <label for="medicine-form" class="mb-2 block text-sm font-bold text-slate-800">
-                      شکل دارویی
-                    </label>
-                    <select
-                      id="medicine-form"
-                      name="medicineForm"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                    >
-                      <option value="">انتخاب کنید</option>
-                      <option value="قرص">قرص</option>
-                      <option value="کپسول">کپسول</option>
-                      <option value="آمپول یا ویال">آمپول یا ویال</option>
-                      <option value="شربت">شربت</option>
-                      <option value="پماد یا کرم">پماد یا کرم</option>
-                      <option value="قطره">قطره</option>
-                      <option value="سایر">سایر</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="medicine-country" class="mb-2 block text-sm font-bold text-slate-800">
-                    کشور موردنظر برای بررسی
-                  </label>
-                  <select
-                    id="medicine-country"
-                    name="country"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                  >
-                    <option value="ترکیه">ترکیه</option>
-                    <option value="آلمان">آلمان</option>
-                    <option value="کشور دیگر">کشور دیگر</option>
-                    <option value="مهم نیست">محدودیتی ندارم</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="medicine-quantity" class="mb-2 block text-sm font-bold text-slate-800">
-                    مقدار یا تعداد موردنیاز، در صورت اطلاع
-                  </label>
-                  <input
-                    id="medicine-quantity"
-                    name="quantity"
-                    type="text"
-                    maxlength="100"
-                    placeholder="مثلاً یک بسته"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                  />
-                </div>
-
-                <div>
-                  <label for="medicine-notes" class="mb-2 block text-sm font-bold text-slate-800">
-                    توضیحات تکمیلی، اختیاری
-                  </label>
-                  <textarea
-                    id="medicine-notes"
-                    name="notes"
-                    rows="3"
-                    maxlength="500"
-                    placeholder="اطلاعات تکمیلی غیرپزشکی موردنیاز برای بررسی درخواست"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-4 font-bold text-white shadow-lg shadow-green-900/10 transition hover:bg-green-700"
-                >
-                  ارسال درخواست از طریق واتساپ
-                  <span aria-hidden="true">←</span>
-                </button>
-
-                <p class="text-xs leading-7 text-slate-500">
-                  برای حفظ حریم خصوصی، در این فرم اطلاعات هویتی، تصویر نسخه، مدارک پزشکی یا اطلاعات حساس وارد نکنید. در صورت نیاز به مدارک، نحوه ارسال امن آن‌ها جداگانه هماهنگ می‌شود.
-                </p>
-              </form>
-            </section>
+            <div id="medicine-request" class="mt-10">
+              <MedicineRequestForm
+                variant={slug === 'واردات-دارو-از-ترکیه' ? 'import' : 'purchase'}
+              />
+            </div>
           )}
 
           {isMedicine && relatedLinks.length > 0 && (
@@ -732,42 +597,3 @@ const faqStructuredData =
   <Footer />
   <FloatingContacts serviceType={serviceType} />
 </BaseLayout>
-
-<script>
-  const medicineForm = document.querySelector('#medicine-request-form');
-
-  medicineForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (!(medicineForm instanceof HTMLFormElement)) return;
-
-    const formData = new FormData(medicineForm);
-
-    const fields = [
-      ['نام صفحه درخواست', document.title],
-      ['نام دارو یا نام تجاری', formData.get('medicineName')],
-      ['نام ژنریک', formData.get('genericName')],
-      ['دوز یا مقدار', formData.get('dose')],
-      ['شکل دارویی', formData.get('medicineForm')],
-      ['کشور موردنظر', formData.get('country')],
-      ['مقدار موردنیاز', formData.get('quantity')],
-      ['توضیحات تکمیلی', formData.get('notes')]
-    ];
-
-    const message = [
-      'سلام، برای بررسی شرایط تهیه دارو درخواست دارم.',
-      '',
-      ...fields.map(
-        ([label, value]) => `${label}: ${String(value || 'ذکر نشده')}`
-      ),
-      '',
-      'لطفاً شرایط قانونی، مدارک موردنیاز و امکان بررسی درخواست را اعلام کنید.',
-      'می‌دانم که ثبت این درخواست به معنی تضمین موجودی یا تأمین دارو نیست.'
-    ].join('\n');
-
-    const whatsappUrl =
-      `https://wa.me/989032486073?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  });
-</script>
