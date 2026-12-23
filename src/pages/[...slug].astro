@@ -19,6 +19,7 @@ import { foreignMedicineContent } from '../data/foreign-medicine-content';
 import { foreignMedicineBrandContent } from '../data/foreign-medicine-brand-content';
 import { chemotherapyMedicineContent } from '../data/chemotherapy-medicine-content';
 import { rareMedicineContent } from '../data/rare-medicine-content';
+import { importMedicineContent } from '../data/import-medicine-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -47,7 +48,8 @@ const customContent =
   foreignMedicineContent[slug] ??
   foreignMedicineBrandContent[slug] ??
   chemotherapyMedicineContent[slug] ??
-  rareMedicineContent[slug];
+  rareMedicineContent[slug] ??
+  importMedicineContent[slug];
 
 // تشخیص نوع صفحه بر اساس موضوع واقعی و اسلاگ
 const isMedicalTourism = slug === 'گردشگری-پزشکی-ارومیه';
