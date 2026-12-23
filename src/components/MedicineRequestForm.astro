@@ -37,11 +37,7 @@ const description = isImport
 
       <label>
         <span>دوز یا قدرت دارو</span>
-        <input
-          type="text"
-          name="dose"
-          placeholder="مثلاً 20 میلی‌گرم"
-        />
+        <input type="text" name="dose" placeholder="مثلاً 20 میلی‌گرم" />
       </label>
 
       <label>
@@ -58,61 +54,47 @@ const description = isImport
         </select>
       </label>
 
-      {#if isImport}
-        <label>
-          <span>شرکت سازنده</span>
-          <input
-            type="text"
-            name="manufacturer"
-            placeholder="نام تولیدکننده"
-          />
-        </label>
+      {isImport && (
+        <>
+          <label>
+            <span>شرکت سازنده</span>
+            <input type="text" name="manufacturer" placeholder="نام تولیدکننده" />
+          </label>
 
-        <label>
-          <span>کشور تولید</span>
-          <input
-            type="text"
-            name="country"
-            placeholder="مثلاً ترکیه"
-          />
-        </label>
+          <label>
+            <span>کشور تولید</span>
+            <input type="text" name="country" placeholder="مثلاً ترکیه" />
+          </label>
 
-        <label>
-          <span>مقدار محموله</span>
-          <input
-            type="text"
-            name="quantity"
-            placeholder="تعداد، بسته یا حجم تقریبی"
-          />
-        </label>
+          <label>
+            <span>مقدار محموله</span>
+            <input type="text" name="quantity" placeholder="تعداد، بسته یا حجم تقریبی" />
+          </label>
 
-        <label class="medicine-request__full">
-          <span>اطلاعات تأمین‌کننده در ترکیه</span>
-          <input
-            type="text"
-            name="supplier"
-            placeholder="نام شرکت یا فروشنده، در صورت وجود"
-          />
-        </label>
-      {:else}
-        <label>
-          <span>مقدار موردنیاز</span>
-          <input
-            type="text"
-            name="quantity"
-            placeholder="تعداد یا مقدار موردنیاز"
-          />
-        </label>
+          <label class="medicine-request__full">
+            <span>اطلاعات تأمین‌کننده در ترکیه</span>
+            <input
+              type="text"
+              name="supplier"
+              placeholder="نام شرکت یا فروشنده، در صورت وجود"
+            />
+          </label>
+        </>
+      )}
 
-        <label>
-          <span>برند موردنظر</span>
-          <input
-            type="text"
-            name="brand"
-            placeholder="در صورت مشخص بودن"
-          />
-        </label>
-      {/if}
+      {!isImport && (
+        <>
+          <label>
+            <span>مقدار موردنیاز</span>
+            <input type="text" name="quantity" placeholder="تعداد یا مقدار موردنیاز" />
+          </label>
+
+          <label>
+            <span>برند موردنظر</span>
+            <input type="text" name="brand" placeholder="در صورت مشخص بودن" />
+          </label>
+        </>
+      )}
 
       <label class="medicine-request__full">
         <span>توضیحات تکمیلی</span>
@@ -280,6 +262,8 @@ const description = isImport
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
+      if (!form.reportValidity()) return;
+
       const data = new FormData(form);
       const variant = form.dataset.variant;
 
@@ -311,7 +295,8 @@ const description = isImport
           .map(([label, value]) => `${label}: ${value}`)
       ].join('\n');
 
-      const whatsappUrl = `https://wa.me/989032486073?text=${encodeURIComponent(message)}`;
+      const whatsappUrl =
+        `https://wa.me/989032486073?text=${encodeURIComponent(message)}`;
 
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
