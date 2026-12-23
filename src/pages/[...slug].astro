@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -16,6 +15,7 @@ import { orderMedicineContent } from '../data/order-medicine-content';
 import { istanbulPharmacyContent } from '../data/istanbul-pharmacy-content';
 import { istanbulMedicineBuyContent } from '../data/istanbul-medicine-buy-content';
 import { foreignMedicineContent } from '../data/foreign-medicine-content';
+import { foreignMedicineBrandContent } from '../data/foreign-medicine-brand-content';
 import urls from '../data/urls.json';
 
 export function getStaticPaths() {
@@ -41,7 +41,8 @@ const customContent =
   orderMedicineContent[slug] ??
   istanbulPharmacyContent[slug] ??
   istanbulMedicineBuyContent[slug] ??
-  foreignMedicineContent[slug];
+  foreignMedicineContent[slug] ??
+  foreignMedicineBrandContent[slug];
 
 const isTourism = /گردشگری|تور|مسافرت|سفر|بلیط|قطار|اتوبوس|ون|فرودگاه|کشتی/.test(title);
 const isMedicine = /دارو|دارویی|درمانی|درمان|پزشکی|پزشک|کلینیک|بیمارستان|زالاتان|ریسپردال|کارودیلول/.test(title);
@@ -85,6 +86,8 @@ if (slug === 'گردشگری-پزشکی-ارومیه') {
   description = 'راهنمای خرید دارو در استانبول برای مسافران؛ بررسی نسخه پزشکی، نام ژنریک و تجاری، دوز دارو، شرایط فروش و مقررات انتقال دارو به ایران.';
 } else if (slug === 'خرید-دارو-از-خارج') {
   description = 'راهنمای خرید دارو از خارج؛ بررسی داروهای خارجی، نسخه پزشکی، اصالت، شرایط نگهداری و قوانین واردات و انتقال دارو.';
+} else if (slug === 'خرید-داروی-خارجی') {
+  description = 'راهنمای شناخت و خرید داروی خارجی؛ بررسی نام ژنریک و تجاری، شرکت سازنده، کشور تولیدکننده، دوز، اصالت و تفاوت برندهای دارویی.';
 }
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -139,7 +142,9 @@ const heroDescription = slug === 'گردشگری-پزشکی-ارومیه'
                     ? 'راهنمای عملی خرید دارو از داروخانه‌های استانبول برای مسافران ایرانی'
                     : slug === 'خرید-دارو-از-خارج'
                       ? 'راهنمای بررسی داروهای خارجی، اصالت، نسخه پزشکی و مقررات قانونی تهیه و انتقال'
-                      : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+                      : slug === 'خرید-داروی-خارجی'
+                        ? 'راهنمای شناخت داروهای خارجی، نام ژنریک و تجاری، شرکت سازنده و بررسی اصالت دارو'
+                        : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical}>
