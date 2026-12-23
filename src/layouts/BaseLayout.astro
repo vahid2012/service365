@@ -1,4 +1,3 @@
-
 ---
 import { SITE } from '../data/site';
 import '../styles/global.css';
@@ -25,15 +24,45 @@ const pageTitle = title.includes(SITE.nameFa)
   ? title
   : `${title} | ${SITE.nameFa}`;
 
-const canonicalURL = canonical
-  ? new URL(canonical, SITE.url).toString()
-  : Astro.url.href;
+const canonicalURLObject = new URL(
+  canonical || Astro.url.pathname,
+  SITE.url
+);
+
+canonicalURLObject.search = '';
+canonicalURLObject.hash = '';
+
+const canonicalURL = canonicalURLObject.toString();
 
 const imageURL = new URL(image, SITE.url).toString();
 
 const robots = noindex
   ? 'noindex, nofollow'
   : SITE.seo.robots;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.nameFa,
+      url: SITE.url,
+      description: SITE.description
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.nameFa,
+      description: SITE.description,
+      inLanguage: 'fa-IR',
+      publisher: {
+        '@id': `${SITE.url}/#organization`
+      }
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -62,6 +91,11 @@ const robots = noindex
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+    />
 
     <slot name="head" />
   </head>
