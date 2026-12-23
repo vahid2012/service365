@@ -1,10 +1,21 @@
-
 ---
 interface Props {
   serviceType?: 'tourism' | 'medicine' | 'general';
 }
 
 const { serviceType = 'general' } = Astro.props;
+
+const medicineMessage = `سلام، برای استعلام شرایط تهیه دارو لطفاً راهنمایی بفرمایید.
+
+نام دارو:
+نام ژنریک دارو:
+دوز یا مقدار دارو:
+شکل دارویی (قرص، کپسول، آمپول و ...):
+کشور موردنظر:
+
+لطفاً شرایط قانونی، مدارک موردنیاز و امکان بررسی درخواست را اعلام کنید.
+
+در صورت نیاز، اطلاعات تکمیلی و نسخه را فقط از مسیر امن و پس از هماهنگی ارسال می‌کنم.`;
 
 const contacts = {
   tourism: {
@@ -16,8 +27,8 @@ const contacts = {
   medicine: {
     phone: null,
     phoneLabel: null,
-    whatsapp: 'https://wa.me/989032486073',
-    whatsappLabel: 'ارتباط واتساپی',
+    whatsapp: `https://wa.me/989032486073?text=${encodeURIComponent(medicineMessage)}`,
+    whatsappLabel: 'استعلام شرایط دارو',
   },
   general: {
     phone: '09032486073',
