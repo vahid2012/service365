@@ -181,7 +181,7 @@ export const transportContent: Record<string, PageContent> = {
     related: [
       {
         title: 'Emdadkhodro-semnan.ir',
-        href: 'https://Emdadkhodro-semnan.ir/'
+        href: 'https://emdadkhodro-semnan.ir/'
       },
       {
         title: 'https://semnan-service.ir/',
@@ -492,7 +492,7 @@ export const transportContent: Record<string, PageContent> = {
       },
       {
         title: 'Emdadkhodro-semnan.ir',
-        href: 'https://Emdadkhodro-semnan.ir/'
+        href: 'https://emdadkhodro-semnan.ir/'
       },
       {
         title: 'https://semnan-service.ir/',
@@ -702,7 +702,7 @@ export const transportContent: Record<string, PageContent> = {
       },
       {
         title: 'Emdadkhodro-semnan.ir',
-        href: 'https://Emdadkhodro-semnan.ir/'
+        href: 'https://emdadkhodro-semnan.ir/'
       },
       {
         title: 'https://semnan-service.ir/',
@@ -799,7 +799,7 @@ export const transportContent: Record<string, PageContent> = {
       },
       {
         title: 'Emdadkhodro-semnan.ir',
-        href: 'https://Emdadkhodro-semnan.ir/'
+        href: 'https://emdadkhodro-semnan.ir/'
       },
       {
         title: 'https://semnan-service.ir/',
@@ -908,7 +908,7 @@ export const transportContent: Record<string, PageContent> = {
       },
       {
         title: 'Emdadkhodro-semnan.ir',
-        href: 'https://Emdadkhodro-semnan.ir/'
+        href: 'https://emdadkhodro-semnan.ir/'
       },
       {
         title: 'https://semnan-service.ir/',
