@@ -37,7 +37,7 @@ const canonicalURL = canonicalURLObject.toString();
 const imageURL = new URL(image, SITE.url).toString();
 
 const robots = noindex
-  ? 'noindex, nofollow'
+  ? 'noindex, follow'
   : SITE.seo.robots;
 
 const structuredData = {
