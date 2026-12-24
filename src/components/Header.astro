@@ -1,55 +1,39 @@
----
+import pages from '../data/urls.json';
+
+const toMenuItems = (items) =>
+  items.map(({ title, slug }) => ({
+    label: title,
+    href: `/${slug}/`,
+  }));
+
+const isMedicine = (slug) => slug.includes('دارو') || slug.includes('داروخانه');
+const isRoadside = (slug) => slug.startsWith('امداد-') || slug.startsWith('شماره-امداد-');
+const isTravel = (slug) =>
+  slug.includes('تور') ||
+  slug.includes('بلیط') ||
+  slug.includes('کشتی-تفریحی') ||
+  slug.startsWith('ون-از-') ||
+  slug.startsWith('ماشین-از-') ||
+  slug.startsWith('گردشگری-پزشکی');
+
 const navigation = [
-  { label: 'صفحه اصلی', href: '/' },
   {
     label: 'تعمیرات و خدمات',
-    items: [
-      { label: 'تعمیر لوازم خانگی ارومیه', href: '/نمایندگی-تعمیر-یخچال-ارومیه/' },
-      { label: 'تعمیر لباسشویی ارومیه', href: '/نمایندگی-تعمیر-لباسشویی-ارومیه/' },
-      { label: 'تعمیر تلویزیون ارومیه', href: '/تعمیر-تلویزیون-در-ارومیه/' },
-      { label: 'تعمیر کولر گازی ارومیه', href: '/تعمیر-کولر-گازی-در-ارومیه/' },
-
-      { label: 'تعمیر تلویزیون TCL در آمل', href: '/نمایندگی-تلویزیون-tcl-در-آمل/' },
-      { label: 'تعمیر تلویزیون TCL در چمستان', href: '/نمایندگی-تلویزیون-tcl-در-چمستان/' },
-      { label: 'تعمیر تلویزیون TCL در نور', href: '/نمایندگی-تلویزیون-tcl-در-نور/' },
-
-      { label: 'تعمیرات لوازم خانگی آمل', href: '/نمایندگی-یخچال-در-آمل/' },
-      { label: 'تعمیرات لوازم خانگی بروجرد', href: '/نمایندگی-لباسشویی-بروجرد/' },
-      { label: 'همه خدمات تعمیرات', href: '/#services' },
-    ],
+    items: toMenuItems(pages.filter(({ slug }) =>
+      !isMedicine(slug) && !isRoadside(slug) && !isTravel(slug)
+    )),
   },
   {
-    label: 'امداد و حمل‌ونقل',
-    items: [
-      { label: 'امداد خودرو سمنان', href: '/امداد-خودرو-سمنان/' },
-      { label: 'امداد خودرو شاهرود', href: '/امداد-خودرو-شاهرود/' },
-      { label: 'امداد خودرو دامغان', href: '/امداد-خودرو-دامغان/' },
-      { label: 'امداد خودرو گرمسار', href: '/امداد-خودرو-گرمسار/' },
-      { label: 'امداد خودرو مهدی‌شهر', href: '/امداد-خودرو-مهدی-شهر/' },
-      { label: 'امداد خودرو سرخه', href: '/امداد-خودرو-سرخه/' },
-      { label: 'امداد خودرو میامی', href: '/امداد-خودرو-میامی/' },
-      { label: 'شماره امداد خودرو سمنان', href: '/شماره-امداد-خودرو-سمنان/' },
-      { label: 'خدمات امداد خودرو سمنان', href: 'https://emdadkhodro-semnan.ir/' },
-    ],
+    label: 'امداد خودرو',
+    items: toMenuItems(pages.filter(({ slug }) => isRoadside(slug))),
   },
   {
     label: 'گردشگری و سفر',
-    items: [
-      { label: 'گردشگری پزشکی ارومیه', href: '/گردشگری-پزشکی-ارومیه/' },
-      { label: 'تور وان از ارومیه', href: '/تور-وان-از-ارومیه/' },
-      { label: 'تور استانبول', href: '/تورهای-تفریحی-استانبول/' },
-      { label: 'بلیط قطار ارومیه به مشهد', href: '/بلیط-قطار-ارومیه-به-مشهد/' },
-      { label: 'سفر ارومیه به فرودگاه وان', href: '/ماشین-از-ارومیه-به-فرودگاه-وان-ترکیه/' },
-    ],
+    items: toMenuItems(pages.filter(({ slug }) => isTravel(slug))),
   },
   {
     label: 'خدمات دارویی',
-    items: [
-      { label: 'خرید دارو از ترکیه', href: '/خرید-دارو-از-ترکیه/' },
-      { label: 'سفارش دارو از ترکیه', href: '/سفارش-دارو-از-ترکیه/' },
-      { label: 'داروخانه استانبول', href: '/داروخانه-استانبول/' },
-      { label: 'خرید داروی خارجی', href: '/خرید-داروی-خارجی/' },
-    ],
+    items: toMenuItems(pages.filter(({ slug }) => isMedicine(slug))),
   },
 ];
 
