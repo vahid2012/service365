@@ -15,7 +15,7 @@ export const SITE = {
 
   tagline: 'خدمات تخصصی، دسترسی آسان، انتخاب آگاهانه',
 
-  defaultImage: '/images/og-default.jpg',
+  defaultImage: '/og-default.svg',
   themeColor: '#123B63',
 
   contacts: {
