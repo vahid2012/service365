@@ -48,7 +48,14 @@ const structuredData = {
       '@id': `${SITE.url}/#organization`,
       name: SITE.nameFa,
       url: SITE.url,
-      description: SITE.description
+      description: SITE.description,
+      telephone: SITE.contacts.general.phone,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: SITE.contacts.general.phone,
+        contactType: 'customer support',
+        availableLanguage: ['Persian']
+      }
     },
     {
       '@type': 'WebSite',
