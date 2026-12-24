@@ -23,10 +23,10 @@ async function walk(directory) {
 
 const files = await walk(root);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
-const expectedHtmlCount = pages.length + 2; // 81 content pages + homepage + 404
+const expectedHtmlCount = pages.length + 2;
 
 if (htmlFiles.length !== expectedHtmlCount) {
-  errors.push(\`Expected \${expectedHtmlCount} generated HTML pages; found \${htmlFiles.length}.\`);
+  errors.push('Expected ' + expectedHtmlCount + ' generated HTML pages; found ' + htmlFiles.length + '.');
 }
 
 for (const slug of indexable) {
@@ -34,10 +34,10 @@ for (const slug of indexable) {
   try {
     const html = await readFile(file, 'utf8');
     if (!/<meta\s+name=["']robots["']\s+content=["']index,\s*follow["']/i.test(html)) {
-      errors.push(\`Indexable page has missing or unexpected robots directive: /\${slug}/\`);
+      errors.push('Indexable page has missing or unexpected robots directive: /' + slug + '/');
     }
   } catch {
-    errors.push(\`Missing generated HTML for indexable page: /\${slug}/\`);
+    errors.push('Missing generated HTML for indexable page: /' + slug + '/');
   }
 }
 
@@ -50,23 +50,25 @@ for (const file of htmlFiles) {
 
   const html = await readFile(file, 'utf8');
   if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']/i.test(html)) {
-    errors.push(\`Non-selected page is not marked noindex, follow: /\${slug}/\`);
+    errors.push('Non-selected page is not marked noindex, follow: /' + slug + '/');
   }
 }
 
+const titlePlaceholder = '$' + '{title}';
+const slugPlaceholder = '$' + '{slug}';
 for (const file of htmlFiles) {
   const html = await readFile(file, 'utf8');
-  if (html.includes('\${title}') || html.includes('\${slug}')) {
-    errors.push(\`Unexpanded template placeholder found in \${path.relative(root, file)}.\`);
+  if (html.includes(titlePlaceholder) || html.includes(slugPlaceholder)) {
+    errors.push('Unexpanded template placeholder found in ' + path.relative(root, file) + '.');
   }
 }
 
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
 for (const slug of indexable) {
-  const rawPath = \`/\${slug}/\`;
+  const rawPath = '/' + slug + '/';
   const encodedPath = encodeURI(rawPath);
-  if (!home.includes(\`href="\${encodedPath}"\`) && !home.includes(\`href="\${rawPath}"\`)) {
-    errors.push(\`Homepage is missing an internal link to /\${slug}/\`);
+  if (!home.includes('href="' + encodedPath + '"') && !home.includes('href="' + rawPath + '"')) {
+    errors.push('Homepage is missing an internal link to /' + slug + '/');
   }
 }
 
@@ -82,13 +84,13 @@ for (const file of sitemapFiles) {
 
 const expectedSitemapPaths = new Set(['', ...indexable]);
 if (sitemapUrls.size !== expectedSitemapPaths.size) {
-  errors.push(\`Expected \${expectedSitemapPaths.size} sitemap URLs; found \${sitemapUrls.size}.\`);
+  errors.push('Expected ' + expectedSitemapPaths.size + ' sitemap URLs; found ' + sitemapUrls.size + '.');
 }
 for (const slug of expectedSitemapPaths) {
-  if (!sitemapUrls.has(slug)) errors.push(\`Missing expected sitemap URL: /\${slug}/\`);
+  if (!sitemapUrls.has(slug)) errors.push('Missing expected sitemap URL: /' + slug + '/');
 }
 for (const slug of sitemapUrls) {
-  if (!expectedSitemapPaths.has(slug)) errors.push(\`Unexpected URL in sitemap: /\${slug}/\`);
+  if (!expectedSitemapPaths.has(slug)) errors.push('Unexpected URL in sitemap: /' + slug + '/');
 }
 
 if (errors.length) {
@@ -96,4 +98,8 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(\`Built SEO validation passed: \${htmlFiles.length} HTML pages, \${indexable.length} indexable pages, \${sitemapUrls.size} sitemap URLs, and no unexpanded placeholders.\`);
+console.log(
+  'Built SEO validation passed: ' + htmlFiles.length + ' HTML pages, ' +
+  indexable.length + ' indexable pages, ' + sitemapUrls.size +
+  ' sitemap URLs, and no unexpanded placeholders.'
+);
