@@ -2,23 +2,35 @@
 User-agent: *
 Allow: /
 
-# نمایش در جست‌وجوی ChatGPT؛ مستقل از اجازه آموزش مدل
+# نمایش در جست‌وجوی ChatGPT
 User-agent: OAI-SearchBot
 Allow: /
 
-# درخواست‌های کاربر در ChatGPT
+# واکشی محتوا به درخواست کاربران ChatGPT
 User-agent: ChatGPT-User
 Allow: /
 
-# آموزش مدل‌های OpenAI: بدون اجازه صریح مسدود است
+# خزنده آموزش مدل‌های OpenAI
 User-agent: GPTBot
 Disallow: /
 
-# جست‌وجوی Perplexity
+# نمایه‌سازی برای جست‌وجوی Perplexity
 User-agent: PerplexityBot
 Allow: /
 
-# استفاده آموزشی Gemini: بدون اجازه صریح مسدود است
+# نمایه‌سازی برای جست‌وجوی Claude
+User-agent: Claude-SearchBot
+Allow: /
+
+# واکشی صفحات به درخواست کاربران Claude
+User-agent: Claude-User
+Allow: /
+
+# خزنده آموزش مدل‌های Anthropic
+User-agent: ClaudeBot
+Disallow: /
+
+# Google Search همچنان با Googlebot مجاز است؛ این عامل برای آموزش Gemini مسدود است
 User-agent: Google-Extended
 Disallow: /
 
