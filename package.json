@@ -1,4 +1,3 @@
-
 {
   "name": "service365",
   "type": "module",
@@ -7,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:seo": "node scripts/validate-seo.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
