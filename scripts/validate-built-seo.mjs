@@ -78,7 +78,8 @@ for (const file of sitemapFiles) {
   const xml = await readFile(file, 'utf8');
   for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const url = new URL(match[1]);
-    sitemapUrls.add(decodeURIComponent(url.pathname).replace(/\/$/, '') || '');
+    const normalizedPath = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, '');
+    sitemapUrls.add(normalizedPath);
   }
 }
 
