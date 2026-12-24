@@ -25,6 +25,7 @@ import { rareMedicineContent } from '../data/rare-medicine-content';
 import { importMedicineContent } from '../data/import-medicine-content';
 import { tclContent } from '../data/tcl-content';
 import urls from '../data/urls.json';
+import indexableSlugs from '../data/indexable-slugs.json';
 
 export function getStaticPaths() {
   return urls.map((page) => ({
@@ -37,6 +38,7 @@ const { page } = Astro.props;
 
 const title = page.title;
 const slug = page.slug;
+const isIndexablePage = indexableSlugs.includes(slug);
 
 const customContent =
   pageContent[slug] ??
@@ -596,7 +598,7 @@ const breadcrumbStructuredData = {
 };
 ---
 
-<BaseLayout title={seoTitle} description={description} canonical={canonical}>
+<BaseLayout title={seoTitle} description={description} canonical={canonical} noindex={!isIndexablePage}>
   <script
     type="application/ld+json"
     slot="head"
