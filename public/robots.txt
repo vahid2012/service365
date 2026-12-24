@@ -1,19 +1,25 @@
-# دسترسی عمومی برای موتورهای جست‌وجو و خزنده‌های هوش مصنوعی
+# موتورهای جست‌وجو
 User-agent: *
 Allow: /
 
-# OpenAI: crawler جست‌وجوی ChatGPT و crawler آموزش مدل، دو کاربرد مستقل دارند.
+# نمایش در جست‌وجوی ChatGPT؛ مستقل از اجازه آموزش مدل
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
+# درخواست‌های کاربر در ChatGPT
 User-agent: ChatGPT-User
 Allow: /
 
-# Perplexity Search
+# آموزش مدل‌های OpenAI: بدون اجازه صریح مسدود است
+User-agent: GPTBot
+Disallow: /
+
+# جست‌وجوی Perplexity
 User-agent: PerplexityBot
 Allow: /
+
+# استفاده آموزشی Gemini: بدون اجازه صریح مسدود است
+User-agent: Google-Extended
+Disallow: /
 
 Sitemap: https://service365.ir/sitemap-index.xml
