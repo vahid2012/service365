@@ -70,6 +70,40 @@ const popularLinks = [
   { title: 'نمایندگی یخچال در نور', href: '/نمایندگی-یخچال-در-نور/' }
 ];
 
+const featuredGuideGroups = [
+  {
+    title: 'امداد خودرو در استان سمنان',
+    links: [
+      { title: 'امداد خودرو سمنان', href: '/امداد-خودرو-سمنان/' },
+      { title: 'امداد خودرو شاهرود', href: '/امداد-خودرو-شاهرود/' },
+      { title: 'امداد خودرو دامغان', href: '/امداد-خودرو-دامغان/' },
+      { title: 'امداد خودرو سرخه', href: '/امداد-خودرو-سرخه/' },
+      { title: 'امداد خودرو میامی', href: '/امداد-خودرو-میامی/' }
+    ]
+  },
+  {
+    title: 'سفر و گردشگری',
+    links: [
+      { title: 'تورهای تفریحی استانبول', href: '/تورهای-تفریحی-استانبول/' },
+      { title: 'اجاره کشتی تفریحی در استانبول', href: '/اجاره-کشتی-تفریحی-در-استانبول/' },
+      { title: 'تور وان از ارومیه', href: '/تور-وان-از-ارومیه/' },
+      { title: 'بلیط قطار ارومیه به مشهد', href: '/بلیط-قطار-ارومیه-به-مشهد/' },
+      { title: 'تور مشهد از ارومیه با قطار', href: '/تور-مشهد-از-ارومیه-با-قطار/' },
+      { title: 'بلیط اتوبوس ارومیه به اربیل عراق', href: '/بلیط-اتوبوس-ارومیه-به-اربیل-عراق/' },
+      { title: 'ون از ارومیه به وان', href: '/ون-از-ارومیه-به-وان/' },
+      { title: 'ماشین از ارومیه به فرودگاه وان', href: '/ماشین-از-ارومیه-به-فرودگاه-وان-ترکیه/' }
+    ]
+  },
+  {
+    title: 'تعمیر تلویزیون TCL در مازندران',
+    links: [
+      { title: 'تعمیر تلویزیون TCL در آمل', href: '/نمایندگی-تلویزیون-tcl-در-آمل/' },
+      { title: 'تعمیر تلویزیون TCL در چمستان', href: '/نمایندگی-تلویزیون-tcl-در-چمستان/' },
+      { title: 'تعمیر تلویزیون TCL در نور', href: '/نمایندگی-تلویزیون-tcl-در-نور/' }
+    ]
+  }
+];
+
 const networkSites = [
   {
     name: 'امداد خودرو سمنان',
@@ -277,6 +311,42 @@ const networkSites = [
               </span>
               <span class="shrink-0 text-blue-600">←</span>
             </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured guides -->
+    <section id="featured-guides" class="border-y border-slate-200 bg-white py-16 md:py-20">
+      <div class="container-site">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="text-sm font-bold text-blue-700">راهنماهای تخصصی</span>
+          <h2 class="mt-3 text-2xl font-black text-slate-900 md:text-3xl">
+            راهنماهای منتخب سرویس ۳۶۵
+          </h2>
+          <p class="mt-4 text-sm leading-8 text-slate-500">
+            این صفحات برای مطالعه جزئیات موضوعی، نکات پیش از سفارش و مواردی که باید مستقیماً استعلام شوند تهیه شده‌اند.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          {featuredGuideGroups.map((group) => (
+            <section class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <h3 class="text-lg font-extrabold text-slate-900">{group.title}</h3>
+              <ul class="mt-4 space-y-2">
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="flex items-start justify-between gap-3 rounded-lg bg-white px-3 py-3 text-sm font-semibold leading-7 text-slate-700 transition hover:text-blue-700 hover:shadow-sm"
+                    >
+                      <span>{link.title}</span>
+                      <span aria-hidden="true" class="shrink-0 text-blue-600">←</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </div>
