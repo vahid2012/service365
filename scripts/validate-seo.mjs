@@ -24,7 +24,7 @@ for (const slug of indexable) {
 
 for (const match of llms.matchAll(/https:\/\/service365\.ir\/([^\s)]+)/g)) {
   const rawPath = match[1].replace(/\/$/, '');
-  if (!rawPath) continue;
+  if (!rawPath || rawPath === 'sitemap-index.xml') continue;
   const slug = decodeURIComponent(rawPath);
   if (!indexable.includes(slug)) {
     errors.push(`llms.txt links to a page that is not indexable: ${slug}`);
