@@ -30,8 +30,8 @@ Allow: /
 User-agent: ClaudeBot
 Disallow: /
 
-# Google Search همچنان با Googlebot مجاز است؛ این عامل برای آموزش Gemini مسدود است
+# برای امکان grounding در محصولات Gemini؛ این اجازه استفاده آموزشی را نیز شامل می‌شود
 User-agent: Google-Extended
-Disallow: /
+Allow: /
 
 Sitemap: https://service365.ir/sitemap-index.xml
