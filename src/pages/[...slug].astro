@@ -7,6 +7,7 @@ import MedicineRequestForm from '../components/MedicineRequestForm.astro';
 import ContentImage from '../components/ContentImage.astro';
 
 import { SITE } from '../data/site';
+import { generatedContent } from '../data/generated-content';
 import { pageContent } from '../data/content';
 import { tourContent } from '../data/tour-content';
 import { transportContent } from '../data/transport-content';
@@ -39,6 +40,7 @@ const slug = page.slug;
 
 const customContent =
   pageContent[slug] ??
+  generatedContent[slug] ??
   tourContent[slug] ??
   transportContent[slug] ??
   trainContent[slug] ??
