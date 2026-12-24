@@ -24,5 +24,8 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Validate SEO index and AI guide
+        run: npm run check:seo
+
       - name: Build Astro site
         run: npm run build
