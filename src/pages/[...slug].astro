@@ -196,6 +196,20 @@ if (customContent) {
     `این صفحه راهنمای موضوع «${title}» است. پیش از انتخاب تعمیرکار یا مرکز خدمات، نوع دستگاه، مدل، شرح خرابی، محدوده ارائه خدمات و هزینه احتمالی را بررسی کنید.`;
 }
 
+// توضیح متای اختصاصی برای صفحاتی که توضیح جداگانه ندارند؛
+ // از متن واقعی همان صفحه استفاده می‌شود تا توضیحات تکراری و عمومی کاهش یابد.
+if (description.startsWith('اطلاعات و راهنمای') && customContent?.intro) {
+  const sourceText = customContent.intro.replace(/\\s+/g, ' ').trim();
+  const limit = 158;
+  let excerpt = sourceText.slice(0, limit);
+  if (sourceText.length > limit) {
+    const lastSpace = excerpt.lastIndexOf(' ');
+    if (lastSpace > 110) excerpt = excerpt.slice(0, lastSpace);
+    excerpt = excerpt.replace(/[،؛,:\\-]+$/, '') + '…';
+  }
+  description = excerpt;
+}
+
 // متن تکمیلی متناسب با هدف جستجوی صفحات اصلی دارویی
 let medicineIntentText = '';
 
