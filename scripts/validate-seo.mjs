@@ -4,13 +4,8 @@ const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url
 
 const pages = readJson('../src/data/urls.json');
 const indexable = readJson('../src/data/indexable-slugs.json');
-const generatedSource = readFileSync(new URL('../src/data/generated-content.ts', import.meta.url), 'utf8');
 const llms = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
-
 const knownSlugs = new Set(pages.map((page) => page.slug));
-const generatedSlugs = new Set(
-  [...generatedSource.matchAll(/^\s*"([^"]+)"\s*:\s*\{/gm)].map((match) => match[1])
-);
 const errors = [];
 
 if (new Set(indexable).size !== indexable.length) {
@@ -19,16 +14,22 @@ if (new Set(indexable).size !== indexable.length) {
 
 for (const slug of indexable) {
   if (!knownSlugs.has(slug)) errors.push(`Unknown indexable slug: ${slug}`);
-  if (generatedSlugs.has(slug)) errors.push(`Generated-only page must not be indexable: ${slug}`);
+  if (!/(دارو|دارویی|داروخانه|زالاتان|ریسپردال|کارودیلول)/.test(slug)) {
+    errors.push(`Non-medicine page is not allowed in the current index policy: ${slug}`);
+  }
 }
 
+const llmsSlugs = new Set();
 for (const match of llms.matchAll(/https:\/\/service365\.ir\/([^\s)]+)/g)) {
   const rawPath = match[1].replace(/\/$/, '');
   if (!rawPath || rawPath === 'sitemap-index.xml') continue;
-  const slug = decodeURIComponent(rawPath);
-  if (!indexable.includes(slug)) {
-    errors.push(`llms.txt links to a page that is not indexable: ${slug}`);
-  }
+  llmsSlugs.add(decodeURIComponent(rawPath));
+}
+for (const slug of indexable) {
+  if (!llmsSlugs.has(slug)) errors.push(`llms.txt is missing indexable page: ${slug}`);
+}
+for (const slug of llmsSlugs) {
+  if (!indexable.includes(slug)) errors.push(`llms.txt links to a non-indexable page: ${slug}`);
 }
 
 if (errors.length) {
@@ -36,4 +37,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`SEO content check passed: ${indexable.length} reviewed pages are indexable; generated-only pages are excluded.`);
+console.log(`SEO content check passed: ${indexable.length} medicine pages are explicitly approved for indexing and listed in llms.txt.`);
