@@ -1,0 +1,8 @@
+# Retire verified legacy WordPress URLs that are unrelated to the current site.
+# 410 Gone tells search engines these old pages have been intentionally removed.
+ /17637-2/ / 410
+/about-365-service/ / 410
+/افزونه-رصد-بازدیدکنندگان/ / 410
+/نصب-ویندوز-در-ارومیه/ / 410
+/توتون-فروشی-هادی-ارومیه/ / 410
+/نصب-کولر-گازی-ایران-رادیاتور-لاهیجان/ / 410
