@@ -16,13 +16,22 @@ const isTravel = (slug) =>
   slug.startsWith('ون-از-') ||
   slug.startsWith('ماشین-از-') ||
   slug.startsWith('گردشگری-پزشکی');
+const isCommercial = (slug) =>
+  slug === 'فروش-سبد-پلاستیکی-تسمه-ای' ||
+  slug === 'فروش-صنایع-دستی' ||
+  slug === 'خدمات-صادرات-واردات-در-ارومیه' ||
+  slug === 'نمایندگی-بازرگانی-در-ارومیه';
 
 const navigation = [
   {
     label: 'تعمیرات و خدمات',
     items: toMenuItems(pages.filter(({ slug }) =>
-      !isMedicine(slug) && !isRoadside(slug) && !isTravel(slug)
+      !isMedicine(slug) && !isRoadside(slug) && !isTravel(slug) && !isCommercial(slug)
     )),
+  },
+  {
+    label: 'خدمات بازرگانی',
+    items: toMenuItems(pages.filter(({ slug }) => isCommercial(slug))),
   },
   {
     label: 'امداد خودرو',
