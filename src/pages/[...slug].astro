@@ -8,6 +8,7 @@ import ContentImage from '../components/ContentImage.astro';
 
 import { SITE } from '../data/site';
 import { generatedContent } from '../data/generated-content';
+import { boilerRepairContent } from '../data/boiler-repair-content';
 import { pageContent } from '../data/content';
 import { tourContent } from '../data/tour-content';
 import { transportContent } from '../data/transport-content';
@@ -42,6 +43,7 @@ const isIndexablePage = indexableSlugs.includes(slug);
 
 const customContent =
   pageContent[slug] ??
+  boilerRepairContent[slug] ??
   generatedContent[slug] ??
   tourContent[slug] ??
   transportContent[slug] ??
@@ -280,7 +282,9 @@ const heroDescription =
                                       ? 'تعمیر تلویزیون TCL در نور؛ بررسی خرابی‌های رایج و هماهنگی خدمات'
                                       : isMedicine
                                         ? `راهنمای بررسی شرایط و مقررات مرتبط با ${title}`
-                                        : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
+                                        : boilerRepairContent[slug]
+                                          ? `راهنمای تعمیر، سرویس و عیب‌یابی پکیج دیواری در ${title.split(' | ')[0].replace(/^تعمیر(?:کار)? پکیج در /, '')}`
+                                          : `راهنمای اطلاعات و ارتباط برای موضوع ${title}`;
 
 // تصاویر اختصاصی صفحات دارویی
 const medicineImageData = {
