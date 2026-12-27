@@ -41,7 +41,7 @@ for (const slug of indexable) {
   const file = path.join(root, slug, 'index.html');
   try {
     const html = await readFile(file, 'utf8');
-    if (!/<meta\\s+name=["']robots["']\\s+content=["']index,\\s*follow["']/i.test(html)) {
+    if (!/<meta\s+name=["']robots["']\s+content=["']index,\s*follow["']/i.test(html)) {
       errors.push('Approved indexable page has missing or unexpected robots directive: /' + slug + '/');
     }
   } catch {
@@ -53,11 +53,11 @@ for (const file of htmlFiles) {
   const relative = path.relative(root, file).split(path.sep).join('/');
   const slug = relative === 'index.html' || relative === '404.html'
     ? ''
-    : relative.replace(/\\/index\\.html$/, '');
+    : relative.replace(/\/index\.html$/, '');
   if (!slug || indexable.includes(decodeURIComponent(slug))) continue;
 
   const html = await readFile(file, 'utf8');
-  if (!/<meta\\s+name=["']robots["']\\s+content=["']noindex,\\s*follow["']/i.test(html)) {
+  if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']/i.test(html)) {
     errors.push('Non-approved page must be marked noindex, follow: /' + slug + '/');
   }
 }
@@ -80,13 +80,13 @@ for (const slug of indexable) {
   }
 }
 
-const sitemapFiles = files.filter((file) => /^sitemap-\\d+\\.xml$/.test(path.basename(file)));
+const sitemapFiles = files.filter((file) => /^sitemap-\d+\.xml$/.test(path.basename(file)));
 const sitemapUrls = new Set();
 for (const file of sitemapFiles) {
   const xml = await readFile(file, 'utf8');
-  for (const match of xml.matchAll(/<loc>([^<]+)<\\/loc>/g)) {
+  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const url = new URL(match[1]);
-    const normalizedPath = decodeURIComponent(url.pathname).replace(/^\\/+|\\/+$/g, '');
+    const normalizedPath = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, '');
     sitemapUrls.add(normalizedPath);
   }
 }
@@ -103,7 +103,7 @@ for (const slug of sitemapUrls) {
 }
 
 if (errors.length) {
-  console.error(errors.join('\\n'));
+  console.error(errors.join('\n'));
   process.exit(1);
 }
 
