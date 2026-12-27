@@ -5,9 +5,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContacts from '../components/FloatingContacts.astro';
 
-const title = 'سرویس ۳۶۵ | راهنمای خدمات، تعمیرات، گردشگری و خدمات تخصصی';
+const title = 'سرویس ۳۶۵ | خدمات بازرگانی، تعمیرات، گردشگری و خدمات تخصصی';
 const description =
-  'سرویس ۳۶۵؛ مرجع دسترسی به اطلاعات خدمات تخصصی شامل تعمیرات لوازم خانگی، امداد خودرو، گردشگری، حمل‌ونقل و راهنمای خدمات دارویی.';
+  'سرویس ۳۶۵؛ دسترسی به خدمات بازرگانی، فروش کالا و صنایع دستی، صادرات و واردات در ارومیه، تعمیرات، امداد خودرو و گردشگری.';
 
 const serviceGroups = [
   {
@@ -56,6 +56,18 @@ const serviceGroups = [
       { title: 'خرید داروی خارجی', href: '/خرید-داروی-خارجی/' }
     ],
     color: 'purple'
+  },
+  {
+    icon: '📦',
+    title: 'خدمات بازرگانی',
+    description: 'فروش سبد پلاستیکی تسمه‌ای و صنایع دستی، خدمات صادرات و واردات و هماهنگی نمایندگی بازرگانی در ارومیه.',
+    links: [
+      { title: 'فروش سبد پلاستیکی تسمه‌ای', href: '/فروش-سبد-پلاستیکی-تسمه-ای/' },
+      { title: 'فروش صنایع دستی', href: '/فروش-صنایع-دستی/' },
+      { title: 'خدمات صادرات و واردات در ارومیه', href: '/خدمات-صادرات-واردات-در-ارومیه/' },
+      { title: 'نمایندگی بازرگانی در ارومیه', href: '/نمایندگی-بازرگانی-در-ارومیه/' }
+    ],
+    color: 'amber'
   }
 ];
 
@@ -131,6 +143,15 @@ const featuredGuideGroups = [
       { title: 'سفارش کارودیلول از ترکیه', href: '/سفارش-خرید-داروی-کارودیلول-از-ترکیه/' },
       { title: 'سفارش قطره زالاتان از ترکیه', href: '/سفارش-خرید-قطره-زالاتان-خارجی-از-ترکیه/' },
       { title: 'سفارش ریسپردال از ترکیه', href: '/سفارش-خرید-داروی-ریسپردال-از-ترکیه/' }
+    ]
+  },
+  {
+    title: 'خدمات بازرگانی',
+    links: [
+      { title: 'فروش سبد پلاستیکی تسمه‌ای', href: '/فروش-سبد-پلاستیکی-تسمه-ای/' },
+      { title: 'فروش صنایع دستی', href: '/فروش-صنایع-دستی/' },
+      { title: 'خدمات صادرات و واردات در ارومیه', href: '/خدمات-صادرات-واردات-در-ارومیه/' },
+      { title: 'نمایندگی بازرگانی در ارومیه', href: '/نمایندگی-بازرگانی-در-ارومیه/' }
     ]
   }
 ];
@@ -220,7 +241,7 @@ const networkSites = [
             </a>
           </div>
 
-          <div class="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-3 text-right sm:grid-cols-4">
+          <div class="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 text-right sm:grid-cols-5">
             <div class="rounded-xl border border-white/10 bg-white/5 p-4">
               <div class="text-2xl">🧰</div>
               <p class="mt-2 text-sm font-bold">تعمیرات</p>
@@ -240,6 +261,11 @@ const networkSites = [
               <div class="text-2xl">💊</div>
               <p class="mt-2 text-sm font-bold">خدمات دارویی</p>
               <p class="mt-1 text-xs text-slate-400">اطلاعات و راهنما</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-2xl">📦</div>
+              <p class="mt-2 text-sm font-bold">خدمات بازرگانی</p>
+              <p class="mt-1 text-xs text-slate-400">فروش و تجارت</p>
             </div>
           </div>
         </div>

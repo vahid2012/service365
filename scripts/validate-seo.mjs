@@ -16,7 +16,8 @@ for (const slug of indexable) {
   if (!knownSlugs.has(slug)) errors.push(`Unknown indexable slug: ${slug}`);
   const approvedTopic = /(دارو|دارویی|داروخانه|زالاتان|ریسپردال|کارودیلول)/.test(slug);
   const approvedBoilerRepair = /^(تعمیر-پکیج-در-(دامغان|میاندوآب|نیشابور|سمنان|شاهرود|گرمسار|بوکان|اراک)|تعمیرکار-پکیج-در-آمل)$/.test(slug);
-  if (!approvedTopic && !approvedBoilerRepair) {
+  const approvedCommercial = /^(فروش-سبد-پلاستیکی-تسمه-ای|فروش-صنایع-دستی|خدمات-صادرات-واردات-در-ارومیه|نمایندگی-بازرگانی-در-ارومیه)$/.test(slug);
+  if (!approvedTopic && !approvedBoilerRepair && !approvedCommercial) {
     errors.push(`Page is not allowed by the current indexation policy: ${slug}`);
   }
 }
