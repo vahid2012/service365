@@ -25,10 +25,11 @@ if (!Array.isArray(indexable)) {
   }
 
   for (const slug of indexable) {
-    if (!knownSlugs.has(slug)) errors.push(\`Unknown indexable slug: \${slug}\`);
+    if (!knownSlugs.has(slug)) errors.push('Unknown indexable slug: ' + slug);
   }
 }
 
+const approvedSlugs = Array.isArray(indexable) ? indexable : [];
 const llmsSlugs = new Set();
 for (const match of llms.matchAll(/https:\/\/service365\.ir\/([^\s)]+)/g)) {
   const rawPath = match[1].replace(/\/$/, '');
@@ -36,11 +37,11 @@ for (const match of llms.matchAll(/https:\/\/service365\.ir\/([^\s)]+)/g)) {
   llmsSlugs.add(decodeURIComponent(rawPath));
 }
 
-for (const slug of indexable) {
-  if (!llmsSlugs.has(slug)) errors.push(\`llms.txt is missing indexable page: \${slug}\`);
+for (const slug of approvedSlugs) {
+  if (!llmsSlugs.has(slug)) errors.push('llms.txt is missing indexable page: ' + slug);
 }
 for (const slug of llmsSlugs) {
-  if (!indexable.includes(slug)) errors.push(\`llms.txt links to a non-indexable page: \${slug}\`);
+  if (!approvedSlugs.includes(slug)) errors.push('llms.txt links to a non-indexable page: ' + slug);
 }
 
 if (errors.length) {
@@ -49,5 +50,6 @@ if (errors.length) {
 }
 
 console.log(
-  \`SEO content check passed: \${pages.length} known pages; \${indexable.length} explicitly approved indexable pages; llms.txt is aligned.\`
+  'SEO content check passed: ' + pages.length + ' known pages; ' +
+  approvedSlugs.length + ' explicitly approved indexable pages; llms.txt is aligned.'
 );
