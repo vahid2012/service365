@@ -9,6 +9,7 @@ import ContentImage from '../components/ContentImage.astro';
 import { SITE } from '../data/site';
 import { generatedContent } from '../data/generated-content';
 import { boilerRepairContent } from '../data/boiler-repair-content';
+import { commercialContent } from '../data/commercial-content';
 import { pageContent } from '../data/content';
 import { tourContent } from '../data/tour-content';
 import { transportContent } from '../data/transport-content';
@@ -44,6 +45,7 @@ const isIndexablePage = indexableSlugs.includes(slug);
 const customContent =
   pageContent[slug] ??
   boilerRepairContent[slug] ??
+  commercialContent[slug] ??
   generatedContent[slug] ??
   tourContent[slug] ??
   transportContent[slug] ??
@@ -84,6 +86,7 @@ const isTourism =
   );
 
 const isRoadside = /امداد خودرو|امداد-خودرو/.test(`${title} ${slug}`);
+const isCommercial = /^(فروش-سبد-پلاستیکی-تسمه-ای|فروش-صنایع-دستی|خدمات-صادرات-واردات-در-ارومیه|نمایندگی-بازرگانی-در-ارومیه)$/.test(slug);
 
 const isTclRepair = slug.startsWith('نمایندگی-تلویزیون-tcl-در-');
 
@@ -104,6 +107,7 @@ if (isMedicine) category = 'دارو و خدمات مرتبط';
 else if (isTourism) category = 'گردشگری و حمل‌ونقل';
 else if (isRoadside) category = 'امداد خودرو';
 else if (isRepair) category = 'تعمیرات و خدمات فنی';
+else if (isCommercial) category = 'خدمات بازرگانی';
 
 let description = `اطلاعات و راهنمای ${title}. آشنایی با نکات مهم، شرایط دریافت خدمات و راه‌های ارتباط با سرویس ۳۶۵.`;
 
