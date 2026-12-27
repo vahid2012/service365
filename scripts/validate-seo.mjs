@@ -8,28 +8,40 @@ const llms = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8'
 const knownSlugs = new Set(pages.map((page) => page.slug));
 const errors = [];
 
-if (new Set(indexable).size !== indexable.length) {
-  errors.push('indexable-slugs.json contains duplicate slugs.');
+if (!Array.isArray(pages) || pages.length === 0) {
+  errors.push('urls.json must contain a non-empty array of page records.');
 }
 
-for (const slug of indexable) {
-  if (!knownSlugs.has(slug)) errors.push(`Unknown indexable slug: ${slug}`);
-  if (!/(دارو|دارویی|داروخانه|زالاتان|ریسپردال|کارودیلول)/.test(slug)) {
-    errors.push(`Non-medicine page is not allowed in the current index policy: ${slug}`);
+const pageSlugs = pages.map((page) => page.slug);
+if (new Set(pageSlugs).size !== pageSlugs.length) {
+  errors.push('urls.json contains duplicate page slugs.');
+}
+
+if (!Array.isArray(indexable)) {
+  errors.push('indexable-slugs.json must contain an array of explicitly approved slugs.');
+} else {
+  if (new Set(indexable).size !== indexable.length) {
+    errors.push('indexable-slugs.json contains duplicate slugs.');
+  }
+
+  for (const slug of indexable) {
+    if (!knownSlugs.has(slug)) errors.push('Unknown indexable slug: ' + slug);
   }
 }
 
+const approvedSlugs = Array.isArray(indexable) ? indexable : [];
 const llmsSlugs = new Set();
 for (const match of llms.matchAll(/https:\/\/service365\.ir\/([^\s)]+)/g)) {
   const rawPath = match[1].replace(/\/$/, '');
   if (!rawPath || rawPath === 'sitemap-index.xml') continue;
   llmsSlugs.add(decodeURIComponent(rawPath));
 }
-for (const slug of indexable) {
-  if (!llmsSlugs.has(slug)) errors.push(`llms.txt is missing indexable page: ${slug}`);
+
+for (const slug of approvedSlugs) {
+  if (!llmsSlugs.has(slug)) errors.push('llms.txt is missing indexable page: ' + slug);
 }
 for (const slug of llmsSlugs) {
-  if (!indexable.includes(slug)) errors.push(`llms.txt links to a non-indexable page: ${slug}`);
+  if (!approvedSlugs.includes(slug)) errors.push('llms.txt links to a non-indexable page: ' + slug);
 }
 
 if (errors.length) {
@@ -37,4 +49,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`SEO content check passed: ${indexable.length} medicine pages are explicitly approved for indexing and listed in llms.txt.`);
+console.log(
+  'SEO content check passed: ' + pages.length + ' known pages; ' +
+  approvedSlugs.length + ' explicitly approved indexable pages; llms.txt is aligned.'
+);

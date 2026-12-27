@@ -9,6 +9,14 @@ const pages = JSON.parse(
   await readFile(new URL('../src/data/urls.json', import.meta.url), 'utf8')
 );
 const errors = [];
+const knownSlugs = new Set(pages.map((page) => page.slug));
+
+if (new Set(indexable).size !== indexable.length) {
+  errors.push('Index policy contains duplicate slugs.');
+}
+for (const slug of indexable) {
+  if (!knownSlugs.has(slug)) errors.push('Index policy references an unknown page: /' + slug + '/');
+}
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -34,10 +42,10 @@ for (const slug of indexable) {
   try {
     const html = await readFile(file, 'utf8');
     if (!/<meta\s+name=["']robots["']\s+content=["']index,\s*follow["']/i.test(html)) {
-      errors.push('Indexable page has missing or unexpected robots directive: /' + slug + '/');
+      errors.push('Approved indexable page has missing or unexpected robots directive: /' + slug + '/');
     }
   } catch {
-    errors.push('Missing generated HTML for indexable page: /' + slug + '/');
+    errors.push('Missing generated HTML for approved indexable page: /' + slug + '/');
   }
 }
 
@@ -50,7 +58,7 @@ for (const file of htmlFiles) {
 
   const html = await readFile(file, 'utf8');
   if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']/i.test(html)) {
-    errors.push('Non-selected page is not marked noindex, follow: /' + slug + '/');
+    errors.push('Non-approved page must be marked noindex, follow: /' + slug + '/');
   }
 }
 
@@ -101,6 +109,6 @@ if (errors.length) {
 
 console.log(
   'Built SEO validation passed: ' + htmlFiles.length + ' HTML pages, ' +
-  indexable.length + ' indexable pages, ' + sitemapUrls.size +
+  indexable.length + ' explicitly approved indexable pages, ' + sitemapUrls.size +
   ' sitemap URLs, and no unexpanded placeholders.'
 );
