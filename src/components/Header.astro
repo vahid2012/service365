@@ -1,8 +1,9 @@
 ---
 import pages from '../data/urls.json';
+import indexableSlugs from '../data/indexable-slugs.json';
 
 const toMenuItems = (items) =>
-  items.map(({ title, slug }) => ({
+  items.filter(({ slug }) => indexableSlugs.includes(slug)).map(({ title, slug }) => ({
     label: title,
     href: `/${slug}/`,
   }));
@@ -45,7 +46,7 @@ const navigation = [
     label: 'خدمات دارویی',
     items: toMenuItems(pages.filter(({ slug }) => isMedicine(slug))),
   },
-];
+].filter((item) => item.items.length > 0);
 
 const serviceSites = [
   { label: 'کوتجیار', href: 'https://kotajyar.ir/' },
