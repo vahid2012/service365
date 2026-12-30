@@ -23,13 +23,7 @@ const groups = [
   },
 ];
 
-const relatedSites = [
-  { label: 'امداد خودرو سمنان', href: 'https://emdadkhoro-semnan.ir/' },
-  { label: 'کوتجیار', href: 'https://kotajyar.ir/' },
-  { label: 'خدمات سمنان', href: 'https://semnan-service.ir/' },
-  { label: 'تعمیرات نیشابور', href: 'https://neyshabur-repair.ir/' },
-  { label: 'خدمات آمل', href: 'https://amol-service.ir/' },
-];
+
 ---
 
 <footer class="mt-20 bg-slate-950 text-slate-300" dir="rtl">
@@ -74,23 +68,6 @@ const relatedSites = [
           </ul>
         </div>
       ))}
-    </div>
-
-    <!-- Related websites -->
-    <div class="border-t border-slate-800 py-8">
-      <h2 class="mb-5 text-sm font-extrabold text-white">وب‌سایت‌های مرتبط</h2>
-      <div class="flex flex-wrap gap-x-7 gap-y-3">
-        {relatedSites.map((site) => (
-          <a
-            href={site.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm text-slate-400 transition hover:text-cyan-400"
-          >
-            {site.label}
-          </a>
-        ))}
-      </div>
     </div>
 
     <!-- Bottom -->
