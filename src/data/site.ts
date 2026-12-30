@@ -61,33 +61,13 @@ export const SITE = {
 
 export const SITE_CATEGORIES = [
   {
-    title: 'تعمیرات لوازم خانگی',
-    slug: 'appliance-repair',
-    description: 'خدمات تعمیر و سرویس انواع لوازم خانگی'
+    title: 'تعمیر و سرویس پکیج دیواری',
+    slug: 'boiler-repair',
+    description: 'راهنماهای تعمیر و سرویس پکیج دیواری در شهرهای منتخب'
   },
   {
-    title: 'خدمات ترکیه',
-    slug: 'turkey-services',
-    description: 'معرفی خدمات و سرویس‌های مرتبط با ترکیه'
-  },
-  {
-    title: 'گردشگری و تور',
-    slug: 'tourism',
-    description: 'خدمات گردشگری، مسافرت و تور'
-  },
-  {
-    title: 'دارو و محصولات سلامت',
-    slug: 'medicine',
-    description: 'معرفی و ارتباط برای محصولات دارویی'
-  },
-  {
-    title: 'خدمات فنی و ساختمانی',
-    slug: 'technical-services',
-    description: 'خدمات تخصصی فنی و ساختمانی'
-  },
-  {
-    title: 'آگهی‌ها و خدمات محلی',
-    slug: 'classifieds',
-    description: 'معرفی آگهی‌ها و خدمات محلی'
+    title: 'خدمات بازرگانی',
+    slug: 'commercial-services',
+    description: 'معرفی فروش کالا، صنایع دستی و خدمات بازرگانی'
   }
 ] as const;
